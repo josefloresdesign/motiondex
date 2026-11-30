@@ -457,10 +457,92 @@ body.paused .ill *{animation:none!important;opacity:1!important;stroke-dashoffse
 /* Paused = still "poster" frame (fully visible). Off-screen = paused where it is. Hover/focus a card = live. */
 body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!important;filter:none!important}
 .grid .pv.off *{animation-play-state:paused!important}
+
+
+/* Search suggestions */
+.searchwrap{position:relative;max-width:640px;margin-top:var(--space-3)}
+.searchwrap .searchbox{margin-top:0}
+.searchbox mark{background:none;color:var(--color-text-brand);font-weight:700}
+.qclear{border:0;background:var(--color-action-neutral-subtle);color:var(--color-text-secondary);width:24px;height:24px;border-radius:50%;cursor:pointer;flex:none;font-size:11px}
+.sugg{position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);z-index:25;margin:0;padding:6px;list-style:none;background:var(--color-bg-surface-raised);border:1px solid var(--color-border-default);border-radius:var(--radius-card);box-shadow:var(--shadow-elevation-overlay);max-height:min(420px,60vh);overflow:auto}
+.sugg .sh{padding:10px 10px 4px;font-size:var(--text-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary);font-weight:600}
+.sopt{display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--radius-control);cursor:pointer;min-height:44px}
+.sopt:hover,.sopt.on{background:var(--color-action-neutral-hover)}
+.sopt .si{width:20px;text-align:center;color:var(--color-text-tertiary);flex:none}
+.sopt .sn{font-weight:600;flex:1;min-width:0}
+.sopt .sm{margin-left:auto;font-size:var(--text-body-sm);color:var(--color-text-tertiary);white-space:nowrap}
+.linkbtn{border:0;background:none;padding:0;color:var(--color-text-link);font-weight:600;cursor:pointer;font-size:inherit}
+.tryrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.chip{border:1px solid var(--color-border-default);background:var(--color-bg-surface);border-radius:var(--radius-pill);padding:6px 12px;cursor:pointer;font-weight:600;font-size:var(--text-body-sm)}
+.chip:hover{border-color:var(--color-border-brand)}
+
+/* Customizer */
+.ping.big{width:28px;height:28px}
+.ping i,.ping b{background:var(--c,var(--demo-b))}
+.ping i{animation:tw-ping var(--d,1s) var(--e,cubic-bezier(0,0,.2,1)) infinite}
+@keyframes tw-ping{75%,100%{transform:scale(var(--s,2));opacity:0}}
+.custom{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:var(--radius-card);border:1px solid var(--color-border-subtle);background:var(--color-bg-surface-sunken)}
+.cust-h{display:flex;align-items:center;gap:8px}
+.cust-h .linkbtn{margin-left:auto;font-size:var(--text-body-sm)}
+.cust-row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:12px}
+.cust-row .cl{font-size:var(--text-body-sm);color:var(--color-text-secondary)}
+.cust-row output{font-family:var(--font-mono);font-size:12px;color:var(--color-text-tertiary);min-width:44px;text-align:right}
+.cust-row input[type=range]{width:100%;accent-color:var(--color-action-primary-default)}
+.cust-row select{grid-column:2/4;min-height:40px;border-radius:var(--radius-control);border:1px solid var(--color-border-default);background:var(--color-bg-surface);padding:0 10px;font-size:16px}
+.sw{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.swb{width:28px;height:28px;border-radius:50%;border:2px solid var(--color-bg-surface);background:var(--sw);box-shadow:0 0 0 1px var(--color-border-default);cursor:pointer;padding:0}
+.swb[aria-checked="true"]{box-shadow:0 0 0 2px var(--color-border-focus)}
+.swpick{position:relative;width:28px;height:28px;border-radius:50%;overflow:hidden;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);box-shadow:0 0 0 1px var(--color-border-default);cursor:pointer}
+.swpick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.tag.cust{background:var(--color-bg-brand-subtle);color:var(--color-text-brand)}
+@media (max-width:47.99rem){.cust-row{grid-template-columns:1fr auto}.cust-row .cl{grid-column:1/-1}.cust-row select,.sw{grid-column:1/-1}}
+
+/* Mobile QA fixes */
+.cats{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.cats::-webkit-scrollbar{display:none}
+.ctabs{scrollbar-width:none}.ctabs::-webkit-scrollbar{display:none}
+.sortsel select{font-size:16px}
+.fcol ul{gap:4px}
+.fcol ul a{display:inline-block;padding:6px 0}
+.dactions .btn{flex:1 1 auto}
+@media (max-width:63.99rem){
+  .toolbar .count{order:-1;flex-basis:100%}
+  .sortsel{margin-left:0;flex:1;min-width:0}
+  .sortsel .sl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .sortsel select{width:100%;min-height:40px}
+  .filterbtn{min-height:40px}
+  .pauselink{min-height:40px}
+}
+@media (max-width:47.99rem){
+  .top .wrap{min-height:56px;padding-block:8px 4px}
+  .logo{font-size:var(--text-body-lg)}
+  .logo svg{width:26px;height:26px}
+  .mainnav a{padding:10px}
+  .hero{padding-block:var(--space-10) var(--space-8)}
+  .pv{height:140px}
+  .ill{aspect-ratio:16/9}
+  .pcard h3{font-size:var(--text-body-xl)}
+  .psy-grid,.grid{gap:var(--space-4)}
+  .ctabs{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+  .dscroll{padding:20px 16px}
+  .dhead{padding:16px}
+  /* Sources table becomes a stacked list */
+  #srcTable{min-width:0}
+  #srcTable thead{display:none}
+  #srcTable,#srcTable tbody,#srcTable tr,#srcTable td{display:block}
+  #srcTable tr{padding:14px 16px;border-bottom:1px solid var(--color-border-subtle)}
+  #srcTable tr:last-child{border-bottom:0}
+  #srcTable td{border:0;padding:2px 0;display:flex;gap:10px}
+  #srcTable td:first-child{font-size:var(--text-body-md);font-weight:600;padding-bottom:6px}
+  #srcTable td[data-label]::before{content:attr(data-label);flex:0 0 84px;color:var(--color-text-tertiary)}
+}
+
+#q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 </style>
+
+
 </head>
 <body>
-
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="#catalog" aria-label="Motiondex home">
@@ -483,10 +565,13 @@ body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!impo
       <h1>Free web and app animations, ready to copy</h1>
       <p>You shouldn't need ten tabs open to find one good loader. Every free animation worth using, for web, iOS and Android, lives here. Watch it move, copy the code, ship it.</p>
       <div class="meta" id="heroMeta"><span>29 animations</span><span>24 libraries</span><span>Always free</span></div>
+      <div class="searchwrap">
       <label class="searchbox" for="q">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span class="sr">Search animations</span><input id="q" type="search" placeholder="Search: loader, text, spring, SwiftUI…" autocomplete="off"><kbd>/</kbd>
+        <span class="sr">Search animations</span><input id="q" type="search" placeholder="Search: loader, text, spring, SwiftUI…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><button type="button" class="qclear" id="qClear" aria-label="Clear search" hidden>✕</button><kbd>/</kbd>
       </label>
+      <ul class="sugg" id="sugg" role="listbox" aria-label="Search suggestions" hidden></ul>
+      </div>
     </section>
     <nav class="cats" id="cats" aria-label="Animation type"></nav>
     <div class="layout">
@@ -497,7 +582,7 @@ body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!impo
         <div class="toolbar">
           <button class="btn sm filterbtn" id="openSheet" aria-haspopup="dialog">Filters <span class="badge" id="fbadge" hidden>0</span></button>
           <span class="count" id="count" aria-live="polite"></span>
-          <label class="sortsel" for="sort">Sort
+          <label class="sortsel" for="sort"><span class="sl">Sort</span>
             <select id="sort"><option value="rec">Recommended</option><option value="az">A–Z</option><option value="deps">Fewest dependencies</option><option value="stacks">Most stacks</option></select>
           </label>
           <button type="button" class="pauselink" id="pauseLink" aria-pressed="false">Pause animations</button>
@@ -606,18 +691,19 @@ body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!impo
   <div class="dhead"><div><h2 id="d-title"></h2><p id="d-sub"></p></div><button class="iconbtn" id="d-close" aria-label="Close details">✕</button></div>
   <div class="dscroll">
     <div class="pv" id="d-pv"></div>
+    <div class="custom" id="d-custom" hidden></div>
     <div class="dactions">
       <button class="btn" id="d-replay">↻ Replay</button>
       <button class="btn" id="d-copy">Copy code</button>
       <a class="btn" id="d-link" target="_blank" rel="noopener">Go to source ↗</a>
     </div>
     <div class="aibox"><div><strong>Let your AI do it</strong><p>Copy a prompt with this code, its license and accessibility rules. Paste it and tell your AI your stack.</p></div><button class="btn primary" id="d-ai">Copy for AI</button></div>
-    <dl class="facts" id="d-facts"></dl>
     <div class="codebox">
       <div class="ctabs" role="tablist" aria-label="Code by stack" id="d-tabs"></div>
       <div class="cbar"><span id="d-lang"></span></div>
       <pre><code id="d-code"></code></pre>
     </div>
+    <dl class="facts" id="d-facts"></dl>
     <p class="note" id="d-note"></p>
   </div>
 </aside>
@@ -792,7 +878,7 @@ const CATS=['Originals',...new Set(A.map(a=>a.cat).filter(c=>c!=='Originals'))];
 let techOpen=false;
 
 function matches(a,skip){
-  if(state.q){const h=(a.name+' '+a.src+' '+a.cat+' '+a.tech+' '+a.plat.join(' ')+' '+a.beh+' '+a.stacks.map(s=>s.label).join(' ')).toLowerCase();if(!state.q.split(/\s+/).every(w=>h.includes(w)))return false}
+  if(state.q&&!qMatch(hay(a),state.q))return false;
   if(skip!=='cat'&&state.cat&&a.cat!==state.cat)return false;
   for(const F of FACETS){if(F.key===skip)continue;const sel=state.f[F.key];if(sel.size&&!F.get(a).some(v=>sel.has(v)))return false}
   return true;
@@ -844,7 +930,7 @@ function renderGrid(){
   $('#orignote').hidden=state.cat!=='Originals';
   const n=activeCount();$('#fbadge').hidden=!n;$('#fbadge').textContent=n;
   $('#sheetApply').textContent='Show '+list.length+' results';
-  if(!list.length){g.innerHTML='<div class="empty"><strong>No animations match these filters.</strong><span>Remove a filter or try another word.</span><button class="btn" type="button" id="emptyClear">Clear filters</button></div>';$('#emptyClear').onclick=clearAll;return}
+  if(!list.length){g.innerHTML=emptyState();wireEmpty();return}
   gridList=list;gridShown=0;appendBatch();
 }
 const BATCH=12;let gridList=[],gridShown=0,moreIO;
@@ -855,7 +941,7 @@ function appendBatch(){
   gridList.slice(gridShown,gridShown+BATCH).forEach(a=>{
     const ti=techIndex(a);
     const c=document.createElement('button');c.type='button';c.className='card';c.setAttribute('aria-label',a.name+', from '+a.src+'. Open details');
-    c.innerHTML='<div class="pv">'+a.demo+(a.approx?'<span class="approx">approx.</span>':'')+'</div><div class="body"><h3>'+esc(a.name)+'</h3><div class="src">'+esc(a.src)+'</div><div class="tags">'+a.plat.map(p=>'<span class="tag'+(p==='App'?' app':'')+'">'+p+'</span>').join('')+'<span class="tag '+bcls[a.beh]+'">'+a.beh+'</span>'+(a.beta?'<span class="tag beta">Beta</span>':'')+'</div><div class="stacks">'+(state.f.tech.size&&ti>0?'<span class="incl">Includes '+esc(a.stacks[ti].label)+' version</span>':a.stacks.length>1?a.stacks.length+' stacks: '+a.stacks.map(s=>s.label.replace(/ \(.+\)/,'')).slice(0,4).join(', ')+(a.stacks.length>4?'…':''):esc(a.stacks[0].label.replace(/ \(.+\)/,'')))+'</div></div>';
+    c.innerHTML='<div class="pv">'+a.demo+(a.approx?'<span class="approx">approx.</span>':'')+'</div><div class="body"><h3>'+esc(a.name)+'</h3><div class="src">'+esc(a.src)+'</div><div class="tags">'+a.plat.map(p=>'<span class="tag'+(p==='App'?' app':'')+'">'+p+'</span>').join('')+'<span class="tag '+bcls[a.beh]+'">'+a.beh+'</span>'+(a.beta?'<span class="tag beta">Beta</span>':'')+(CUSTOM[a.id]?'<span class="tag cust">Customizable</span>':'')+'</div><div class="stacks">'+(state.f.tech.size&&ti>0?'<span class="incl">Includes '+esc(a.stacks[ti].label)+' version</span>':a.stacks.length>1?a.stacks.length+' stacks: '+a.stacks.map(s=>s.label.replace(/ \(.+\)/,'')).slice(0,4).join(', ')+(a.stacks.length>4?'…':''):esc(a.stacks[0].label.replace(/ \(.+\)/,'')))+'</div></div>';
     c.onclick=()=>openDrawer(a,c);
     c.onmouseenter=c.onfocus=()=>c.classList.add('live');
     c.onmouseleave=c.onblur=()=>c.classList.remove('live');
@@ -904,6 +990,7 @@ function openDrawer(a,from){
   const t=$('#d-tabs');t.innerHTML='';
   a.stacks.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=s.label;b.setAttribute('aria-selected',i===curStack);b.onclick=()=>{curStack=i;t.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-selected',j===i));showCode()};t.appendChild(b)});
   showCode();
+  renderCustom(a);
   $('#d-note').textContent=a.beta?'Beta: made by Motiondex. Tell us on LinkedIn if something breaks.':a.approx?'The preview imitates the effect with CSS. The code is the library\'s original.':'Live CSS preview. Check the license before using it in a commercial product.';
   $('#scrim').hidden=false;$('#drawer').hidden=false;$('.dscroll').scrollTop=0;lock(true);$('#d-close').focus();
 }
@@ -931,7 +1018,7 @@ $('#pauseLink').onclick=()=>{const p=!document.body.classList.contains('paused')
 (function(){let p=false;try{p=localStorage.getItem('mdx-pause-choice')==='1'}catch(e){}setPaused(p)})();
 
 /* ===== Sources ===== */
-SOURCES.forEach(([n,u,p,w,h,l])=>{const tr=document.createElement('tr');tr.innerHTML='<td><a target="_blank" rel="noopener" href="'+esc(u)+'">'+esc(n)+' ↗</a></td><td>'+esc(p)+'</td><td>'+esc(w)+'</td><td>'+esc(h)+'</td><td>'+esc(l)+'</td>';$('#srcTable tbody').appendChild(tr)});
+SOURCES.forEach(([n,u,p,w,h,l])=>{const tr=document.createElement('tr');tr.innerHTML='<td><a target="_blank" rel="noopener" href="'+esc(u)+'">'+esc(n)+' ↗</a></td><td data-label="Platform">'+esc(p)+'</td><td data-label="What">'+esc(w)+'</td><td data-label="How">'+esc(h)+'</td><td data-label="License">'+esc(l)+'</td>';$('#srcTable tbody').appendChild(tr)});
 
 /* ===== Hash routes ===== */
 const LEGAL={terms:'sec-terms',ownership:'sec-ownership',removal:'sec-removal',privacy:'sec-privacy',credits:'sec-credits'};
@@ -955,7 +1042,6 @@ function route(){
 window.addEventListener('hashchange',route);
 $('#toTop').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 $('#heroMeta').innerHTML='<span>'+A.length+' animations</span><span>'+new Set(A.filter(a=>!a.beta).map(a=>a.src)).size+' libraries</span><span>Always free</span>';
-update();route();
 /* ===== Psychology ===== */
 const IL={
  ribs:'<div class="il-bar"><i></i></div>',
@@ -1038,6 +1124,138 @@ function closeLaw(){if($('#law').hidden)return;$('#law').hidden=true;lawFrom&&la
 $('#lawClose').onclick=()=>{closeLaw();$('#scrim').hidden=true;lock(false)};
 $('#law').addEventListener('click',e=>{if(e.target.id==='law'){closeLaw();$('#scrim').hidden=true;lock(false)}});
 
+
+/* ===== Customizer (Beta, first on Ping) ===== */
+const EASINGS=[['Ease out','cubic-bezier(0,0,.2,1)'],['Linear','linear'],['Ease in-out','cubic-bezier(.4,0,.2,1)'],['Bouncy','cubic-bezier(.34,1.56,.64,1)']];
+const SWATCHES=['#7d49f8','#1b6ddf','#1f9d55','#e5484d','#f59e0b','#0ea5e9'];
+const CUSTOM={
+ 'tw-ping':{
+  defaults:{color:'#1b6ddf',dur:1,ease:EASINGS[0][1],scale:2},
+  demo:v=>'<span class="ping big" style="--c:'+v.color+';--d:'+v.dur+'s;--e:'+v.ease+';--s:'+v.scale+'"><i></i><b></b></span>',
+  stacks:v=>[
+   {label:'CSS',lang:'html + css',code:'<span class="ping" aria-hidden="true"></span>\n\n.ping { position: relative; width: 12px; height: 12px; }\n.ping::before, .ping::after {\n  content: ""; position: absolute; inset: 0;\n  border-radius: 50%; background: '+v.color+';\n}\n.ping::before {\n  opacity: .75;\n  animation: ping '+v.dur+'s '+v.ease+' infinite;\n}\n@keyframes ping {\n  75%, 100% { transform: scale('+v.scale+'); opacity: 0; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ping::before { animation: none; }\n}'},
+   {label:'Tailwind v4',lang:'css + html',deps:['tailwindcss'],code:'/* app.css */\n@theme {\n  --animate-ping-custom: ping-custom '+v.dur+'s '+v.ease+' infinite;\n  @keyframes ping-custom {\n    75%, 100% { transform: scale('+v.scale+'); opacity: 0; }\n  }\n}\n\n<span class="relative flex size-3">\n  <span class="absolute inline-flex size-full rounded-full bg-['+v.color+'] opacity-75 animate-ping-custom motion-reduce:animate-none"></span>\n  <span class="relative inline-flex size-3 rounded-full bg-['+v.color+']"></span>\n</span>'},
+   {label:'React (Motion)',lang:'tsx',deps:['motion'],code:'import { motion } from "motion/react";\n\n<span className="relative flex size-3">\n  <motion.span\n    className="absolute inset-0 rounded-full"\n    style={{ background: "'+v.color+'" }}\n    initial={{ scale: 1, opacity: 0.75 }}\n    animate={{ scale: '+v.scale+', opacity: 0 }}\n    transition={{ duration: '+v.dur+', ease: '+easeToMotion(v.ease)+', repeat: Infinity }}\n  />\n  <span className="relative size-3 rounded-full" style={{ background: "'+v.color+'" }} />\n</span>'},
+  ]
+ }
+};
+function easeToMotion(e){if(e==='linear')return'"linear"';const m=e.match(/cubic-bezier\(([^)]+)\)/);return m?'['+m[1].split(',').map(x=>x.trim()).join(', ')+']':'"easeOut"'}
+let custVals=null;
+function renderCustom(a){
+  const box=$('#d-custom');const C=CUSTOM[a.id];
+  if(!C){box.hidden=true;box.innerHTML='';custVals=null;return}
+  custVals={...C.defaults};
+  box.hidden=false;
+  box.innerHTML='<div class="cust-h"><strong>Customize</strong><span class="beta">Beta</span><button type="button" class="linkbtn" id="cuReset">Reset</button></div>'+
+   '<div class="cust-row"><span class="cl" id="cuColorL">Color</span><div class="sw" role="radiogroup" aria-labelledby="cuColorL">'+SWATCHES.map(c=>'<button type="button" role="radio" class="swb" data-c="'+c+'" style="--sw:'+c+'" aria-label="'+c+'"></button>').join('')+'<label class="swpick" title="Custom color"><input type="color" id="cuColor" aria-label="Custom color"></label></div></div>'+
+   '<div class="cust-row"><label class="cl" for="cuDur">Duration</label><input type="range" id="cuDur" min="0.3" max="3" step="0.1"><output id="cuDurO"></output></div>'+
+   '<div class="cust-row"><label class="cl" for="cuScale">Size of the ping</label><input type="range" id="cuScale" min="1.2" max="4" step="0.1"><output id="cuScaleO"></output></div>'+
+   '<div class="cust-row"><label class="cl" for="cuEase">Easing</label><select id="cuEase">'+EASINGS.map(([n,v])=>'<option value="'+v+'">'+n+'</option>').join('')+'</select></div>';
+  const apply=()=>{
+    $('#cuColor').value=custVals.color;box.querySelectorAll('.swb').forEach(b=>b.setAttribute('aria-checked',b.dataset.c===custVals.color));
+    $('#cuDur').value=custVals.dur;$('#cuDurO').textContent=custVals.dur.toFixed(1)+' s';
+    $('#cuScale').value=custVals.scale;$('#cuScaleO').textContent='×'+custVals.scale.toFixed(1);
+    $('#cuEase').value=custVals.ease;
+    $('#d-pv').innerHTML=C.demo(custVals);
+    cur={...a,stacks:C.stacks(custVals)};if(curStack>=cur.stacks.length)curStack=0;
+    const t=$('#d-tabs');if(t.children.length!==cur.stacks.length){t.innerHTML='';cur.stacks.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=s.label;b.setAttribute('aria-selected',i===curStack);b.onclick=()=>{curStack=i;t.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-selected',j===i));showCode()};t.appendChild(b)})}
+    showCode();
+    $('#d-sub').textContent=a.src+' · '+cur.stacks.length+' stacks';
+  };
+  box.querySelectorAll('.swb').forEach(b=>b.onclick=()=>{custVals.color=b.dataset.c;apply()});
+  $('#cuColor').oninput=e=>{custVals.color=e.target.value;apply()};
+  $('#cuDur').oninput=e=>{custVals.dur=+e.target.value;apply()};
+  $('#cuScale').oninput=e=>{custVals.scale=+e.target.value;apply()};
+  $('#cuEase').onchange=e=>{custVals.ease=e.target.value;apply()};
+  $('#cuReset').onclick=()=>{custVals={...C.defaults};apply()};
+  apply();
+}
+
+/* ===== Search: synonyms, typo tolerance, suggestions ===== */
+const SYN={spinner:['loader','spin'],loading:['loader','skeleton','spinner'],toggle:['switch'],notification:['toast','badge','ping'],alert:['toast','shake','ping'],fade:['entrance','fade'],appear:['entrance'],shimmer:['shimmer','skeleton'],placeholder:['skeleton'],hover:['hover','grow'],button:['button','tap','grow','send'],success:['check','success'],error:['shake','wrong'],ios:['swiftui','app'],android:['compose','app'],mobile:['app'],typing:['typing','text'],tab:['tabs','tab'],copy:['copy']};
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function hay(a){return (a.name+' '+a.src+' '+a.cat+' '+a.tech+' '+a.plat.join(' ')+' '+a.beh+' '+a.stacks.map(s=>s.label).join(' ')+(a.beta?' originals beta':'')).toLowerCase()}
+function wordMatch(w,h,toks){
+  if(h.includes(w))return true;
+  if(SYN[w]&&SYN[w].some(x=>h.includes(x)))return true;
+  if(w.length>=4)return toks.some(t=>t.length>=3&&lev(w,t)<=(w.length>=7?2:1));
+  return false;
+}
+function qMatch(h,q){const toks=h.split(/[^a-z0-9]+/);return q.split(/\s+/).filter(Boolean).every(w=>wordMatch(w,h,toks))}
+const VOCAB=[...new Set(A.flatMap(a=>hay(a).split(/[^a-z0-9]+/)).filter(t=>t.length>=4)),...Object.keys(SYN)];
+function didYouMean(q){
+  const hits=x=>A.filter(a=>qMatch(hay(a),x)).length;const cands=[];
+  q.split(/\s+/).forEach(w=>{if(w.length<3)return;let best=null,bd=9;VOCAB.forEach(t=>{const d=lev(w,t);if(d>0&&d<bd&&d<=2){bd=d;best=t}});if(best){cands.push(q.replace(w,best));cands.push(best)}});
+  q.split(/\s+/).forEach(w=>{if(w.length>=3&&hits(w))cands.push(w)});
+  return cands.find(c=>c!==q&&hits(c))||null;
+}
+const POPULAR=['loader','text','spring','SwiftUI','toast','skeleton'];
+function recent(){try{return JSON.parse(localStorage.getItem('mdx-recent')||'[]')}catch(e){return[]}}
+function saveRecent(q){q=q.trim();if(q.length<2)return;try{const r=[q,...recent().filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,4);localStorage.setItem('mdx-recent',JSON.stringify(r))}catch(e){}}
+const qIn=$('#q'),sug=$('#sugg'),qClear=$('#qClear');
+let sugItems=[],sugIdx=-1;
+function mark(text,q){const i=text.toLowerCase().indexOf(q.toLowerCase());if(!q||i<0)return esc(text);return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length))}
+function renderSug(){
+  const q=qIn.value.trim();sugItems=[];sugIdx=-1;let html='';
+  const opt=(item,inner)=>{const id='sg-'+sugItems.length;sugItems.push(item);return '<li role="option" id="'+id+'" class="sopt" data-i="'+(sugItems.length-1)+'">'+inner+'</li>'};
+  if(!q){
+    const r=recent();
+    if(r.length)html+='<li class="sh" role="presentation">Recent</li>'+r.map(x=>opt({type:'term',v:x},'<span class="si">↺</span>'+esc(x))).join('');
+    html+='<li class="sh" role="presentation">Popular searches</li>'+POPULAR.map(x=>opt({type:'term',v:x},'<span class="si">↗</span>'+esc(x))).join('');
+  }else{
+    const ql=q.toLowerCase();
+    const anim=A.filter(a=>qMatch(hay(a),ql)).slice(0,5);
+    const cats=CATS.filter(c=>c.toLowerCase().includes(ql)||(SYN[ql]||[]).some(s=>c.toLowerCase().includes(s)));
+    const techs=[...new Set(A.flatMap(FACETS[1].get))].filter(t=>t.toLowerCase().includes(ql));
+    if(anim.length)html+='<li class="sh" role="presentation">Animations</li>'+anim.map(a=>opt({type:'anim',a},'<span class="sn">'+mark(a.name,q)+'</span><span class="sm">'+esc(a.cat)+' · '+esc(a.src)+'</span>')).join('');
+    if(cats.length)html+='<li class="sh" role="presentation">Categories</li>'+cats.map(c=>opt({type:'cat',v:c},'<span class="si">#</span>'+mark(c,q)+'<span class="sm">'+countFor('cat',c)+'</span>')).join('');
+    if(techs.length)html+='<li class="sh" role="presentation">Technology</li>'+techs.map(t=>opt({type:'tech',v:t},'<span class="si">⌘</span>'+mark(t,q)+'<span class="sm">Filter</span>')).join('');
+    if(!sugItems.length){const d=didYouMean(ql);html+='<li class="sh" role="presentation">No matches</li>'+(d?opt({type:'term',v:d},'Did you mean <strong>'+esc(d)+'</strong>?'):'')+POPULAR.slice(0,3).map(x=>opt({type:'term',v:x},'<span class="si">↗</span>Try '+esc(x))).join('')}
+  }
+  sug.innerHTML=html;sug.hidden=!html;qIn.setAttribute('aria-expanded',!sug.hidden);qIn.removeAttribute('aria-activedescendant');
+  sug.querySelectorAll('.sopt').forEach(li=>{li.onmousedown=e=>{e.preventDefault();pick(+li.dataset.i)}});
+}
+function closeSug(){sug.hidden=true;qIn.setAttribute('aria-expanded','false');qIn.removeAttribute('aria-activedescendant')}
+function setQuery(v){closeSug();qIn.value=v;state.q=v.trim().toLowerCase();qClear.hidden=!v;update()}
+function pick(i){
+  const it=sugItems[i];if(!it)return;closeSug();
+  if(it.type==='term'){setQuery(it.v);saveRecent(it.v)}
+  else if(it.type==='anim'){saveRecent(qIn.value);openDrawer(it.a,qIn)}
+  else if(it.type==='cat'){setQuery('');state.cat=it.v;update();$('#cats').scrollIntoView({block:'start'})}
+  else if(it.type==='tech'){setQuery('');state.f.tech.add(it.v);update()}
+}
+function moveSug(d){if(sug.hidden||!sugItems.length)return;sugIdx=(sugIdx+d+sugItems.length)%sugItems.length;sug.querySelectorAll('.sopt').forEach((li,j)=>li.classList.toggle('on',j===sugIdx));const id='sg-'+sugIdx;qIn.setAttribute('aria-activedescendant',id);document.getElementById(id).scrollIntoView({block:'nearest'})}
+qIn.addEventListener('focus',renderSug);
+qIn.addEventListener('input',()=>{qClear.hidden=!qIn.value;renderSug()});
+qIn.addEventListener('blur',()=>setTimeout(closeSug,120));
+qIn.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();if(sug.hidden)renderSug();moveSug(1)}
+  else if(e.key==='ArrowUp'){e.preventDefault();moveSug(-1)}
+  else if(e.key==='Enter'){e.preventDefault();if(sugIdx>=0)pick(sugIdx);else{saveRecent(qIn.value);closeSug();$('#results').scrollIntoView({block:'start'})}}
+  else if(e.key==='Escape'){if(!sug.hidden){e.stopPropagation();closeSug()}else if(qIn.value){setQuery('')}}
+});
+qClear.onclick=()=>{setQuery('');qIn.focus()};
+function emptyState(){
+  const q=state.q;const others=activeCount();
+  const withoutFilters=q?A.filter(a=>qMatch(hay(a),q)).length:0;
+  const d=q?didYouMean(q):null;
+  let h='<div class="empty"><strong>'+(q?'No animations for “'+esc(q)+'”'+(others?' with these filters':''):'No animations match these filters.')+'</strong>';
+  if(d)h+='<span>Did you mean <button type="button" class="linkbtn" data-q="'+esc(d)+'">'+esc(d)+'</button>?</span>';
+  else h+='<span>'+(q?'Check the spelling or try a broader word.':'Remove a filter to see more.')+'</span>';
+  h+='<div class="tryrow">';
+  if(others&&withoutFilters)h+='<button type="button" class="btn primary" id="emptyAll">Search all '+withoutFilters+' results</button>';
+  h+='<button type="button" class="btn" id="emptyClear">Clear '+(q?'search and filters':'filters')+'</button></div>';
+  if(q)h+='<div class="tryrow"><span class="note">Popular:</span>'+POPULAR.map(p=>'<button type="button" class="chip" data-q="'+esc(p)+'">'+esc(p)+'</button>').join('')+'</div>';
+  return h+'</div>';
+}
+function wireEmpty(){
+  const g=$('#grid');
+  g.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>setQuery(b.dataset.q));
+  const all=$('#emptyAll');if(all)all.onclick=()=>{state.cat=null;Object.values(state.f).forEach(s=>s.clear());update()};
+  $('#emptyClear').onclick=()=>{qClear.hidden=true;clearAll()};
+}
+
+update();route();
 </script>
 
 </body>
