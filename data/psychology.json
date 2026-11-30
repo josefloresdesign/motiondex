@@ -1,0 +1,223 @@
+{
+  "research": [
+    {
+      "id": "faster-waits",
+      "ill": "ribs",
+      "tone": "brand",
+      "k": "Perceived speed",
+      "t": "Waiting feels shorter when something moves",
+      "s": "Same wait, different feeling.",
+      "body": "Researchers showed people pairs of progress bars that took exactly the same time. Bars with animated ribs moving backwards felt faster than plain bars. Press coverage of the study put the gain at around 10%.",
+      "tip": "Give long waits some motion. A bar that moves feels shorter than one that sits still.",
+      "cats": [
+        "Loader"
+      ],
+      "refs": [
+        [
+          "Harrison, Yeo & Hudson · Carnegie Mellon · CHI 2010",
+          "https://www.chrisharrison.net/index.php/Research/ProgressBars2"
+        ]
+      ]
+    },
+    {
+      "id": "time-curve",
+      "ill": "time",
+      "tone": "info",
+      "k": "Perceived speed",
+      "t": "We don't feel time in a straight line",
+      "s": "How a loader moves matters as much as how long it takes.",
+      "body": "People compared progress bars that all lasted 5.5 seconds. Pauses, speed-ups and slow-downs changed how long the same wait felt.",
+      "tip": "Avoid long stalls in a progress bar. Smooth, steady movement reads as progress.",
+      "cats": [
+        "Loader"
+      ],
+      "refs": [
+        [
+          "Harrison, Amento, Kuznetsov & Bell · UIST 2007",
+          "https://www.chrisharrison.net/index.php/Research/ProgressBars"
+        ]
+      ]
+    },
+    {
+      "id": "points-the-way",
+      "ill": "guide",
+      "tone": "brand",
+      "k": "Attention",
+      "t": "Motion points the way",
+      "s": "A small nudge on the right button.",
+      "body": "In an A/B test of a checkout flow, people who saw a subtly animated button finished about 30% faster and used about 30% fewer interactions than people who saw a static one.",
+      "tip": "Animate the one action that matters next. If everything moves, nothing stands out.",
+      "cats": [
+        "Micro-interaction",
+        "Attention"
+      ],
+      "refs": [
+        [
+          "Klaus Schaefers · Quant-UX A/B test",
+          "https://www.quant-ux.com/blog/small_animation_big_impact/"
+        ]
+      ]
+    },
+    {
+      "id": "mental-map",
+      "ill": "map",
+      "tone": "success",
+      "k": "Understanding",
+      "t": "Transitions help people keep their place",
+      "s": "No jump cuts between views.",
+      "body": "When a view changed with an animated transition instead of a jump cut, people were better at rebuilding a mental map of the space, and they weren't any slower at their tasks.",
+      "tip": "When something opens, show where it came from. When it closes, send it back.",
+      "cats": [
+        "Transition"
+      ],
+      "refs": [
+        [
+          "Bederson & Boltman · University of Maryland HCIL",
+          "https://www.cs.umd.edu/projects/hcil/jazz/learn/papers/CS-TR-3964.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "expressive",
+      "ill": "spot",
+      "tone": "warning",
+      "k": "Attention",
+      "t": "Expressive design gets noticed faster",
+      "s": "46 studies, more than 18,000 people.",
+      "body": "Google found people spotted key actions up to 4 times faster in its expressive designs. Motion was one of five ingredients, along with color, shape, size and containment.",
+      "tip": "Combine motion with size and color on your primary action instead of relying on motion alone.",
+      "cats": [
+        "Micro-interaction"
+      ],
+      "refs": [
+        [
+          "Google Design · Material 3 Expressive research",
+          "https://design.google/library/expressive-material-design-google-research"
+        ]
+      ]
+    },
+    {
+      "id": "skeletons",
+      "ill": "skel",
+      "tone": "info",
+      "k": "Loading states",
+      "t": "Skeletons help a little, not a lot",
+      "s": "Useful for short waits, not a magic fix.",
+      "body": "People rated a page with skeleton screens as faster than one with spinners, but the difference wasn't significant. Another test with 136 people found the opposite.",
+      "tip": "Use skeletons for waits of a few seconds where the layout is predictable.",
+      "cats": [
+        "Loader"
+      ],
+      "refs": [
+        [
+          "Mejtoft et al. · ECCE 2018 (via NN/g)",
+          "https://www.nngroup.com/articles/skeleton-screens/"
+        ],
+        [
+          "Viget · 136-person test, 2017",
+          "https://viget.com/articles/a-bone-to-pick-with-skeleton-screens"
+        ]
+      ]
+    }
+  ],
+  "laws": [
+    {
+      "id": "doherty-threshold",
+      "ill": "ring",
+      "tone": "brand",
+      "k": "Doherty Threshold",
+      "t": "Answer in under 400 ms",
+      "s": "Keep the conversation going.",
+      "body": "People stay productive and engaged when a system responds in under about 400 milliseconds, so neither side has to wait on the other.",
+      "tip": "Show feedback right away, even if the real work takes longer. A pressed state or a spinner that appears instantly buys you time.",
+      "cats": [
+        "Feedback",
+        "Loader"
+      ],
+      "refs": [
+        [
+          "Laws of UX · Doherty Threshold",
+          "https://lawsofux.com/doherty-threshold/"
+        ]
+      ]
+    },
+    {
+      "id": "goal-gradient",
+      "ill": "steps",
+      "tone": "success",
+      "k": "Goal-Gradient Effect",
+      "t": "People speed up near the finish line",
+      "s": "Show how close they are.",
+      "body": "The closer people get to a goal, the more motivated they are to finish it.",
+      "tip": "Animate progress in multi-step flows. Filling the last steps with a little extra energy makes the end feel near.",
+      "cats": [
+        "Feedback",
+        "Transition"
+      ],
+      "refs": [
+        [
+          "Laws of UX · Goal-Gradient Effect",
+          "https://lawsofux.com/goal-gradient-effect/"
+        ]
+      ]
+    },
+    {
+      "id": "von-restorff",
+      "ill": "odd",
+      "tone": "warning",
+      "k": "Von Restorff Effect",
+      "t": "The odd one out gets remembered",
+      "s": "Difference draws the eye.",
+      "body": "When several similar things are on screen, the one that looks or behaves differently is the one people notice and remember.",
+      "tip": "Move only the element you want remembered. Motion is a strong way to make one thing different.",
+      "cats": [
+        "Attention"
+      ],
+      "refs": [
+        [
+          "Laws of UX · Von Restorff Effect",
+          "https://lawsofux.com/von-restorff-effect/"
+        ]
+      ]
+    },
+    {
+      "id": "peak-end",
+      "ill": "peak",
+      "tone": "info",
+      "k": "Peak-End Rule",
+      "t": "The best moment and the last one stick",
+      "s": "Design the peak and the ending.",
+      "body": "People judge an experience mostly by how they felt at its most intense moment and at its end, not by the average of every moment.",
+      "tip": "Spend your motion budget on success moments: a checkmark after paying, a small celebration after finishing.",
+      "cats": [
+        "Feedback"
+      ],
+      "refs": [
+        [
+          "Laws of UX · Peak-End Rule",
+          "https://lawsofux.com/peak-end-rule/"
+        ]
+      ]
+    },
+    {
+      "id": "common-fate",
+      "ill": "fate",
+      "tone": "brand",
+      "k": "Common Fate",
+      "t": "Things that move together belong together",
+      "s": "Motion groups faster than color.",
+      "body": "People see elements that move in the same way as one group, even when they look different. In one study, shared motion grouped items more strongly than shared brightness or size.",
+      "tip": "Animate related items together, like a card and its actions. Keep the grouping clear without motion too, for people who turn it off.",
+      "cats": [
+        "Transition",
+        "Entrance"
+      ],
+      "refs": [
+        [
+          "Chalbi et al. · Common Fate for Animated Transitions, IEEE VIS 2019",
+          "https://arxiv.org/abs/1908.00661"
+        ]
+      ]
+    }
+  ]
+}
