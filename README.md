@@ -2,7 +2,7 @@
 
 Every web and app animation worth using, in one place. Watch it move, copy the code, ship it.
 
-**Live site:** https://josefloresdesign.github.io/motiondex/
+**Live site:** https://motiondex.dev/
 
 - **Catalog:** animations from Tailwind CSS, Animate.css, Magic UI, Motion, GSAP, LottieFiles, Rive, Reanimated, flutter_animate, SwiftUI, Jetpack Compose and more, with code for several stacks.
 - **Originals (Beta):** animations made for Motiondex.
