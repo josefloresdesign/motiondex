@@ -522,3 +522,46 @@ body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!impo
 
 .heart{overflow:visible}
 .qclear{width:32px;height:32px}
+
+/* Customizer controls v2: presets + number field with stepper */
+.custom{gap:18px}
+.ctl{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:8px 16px}
+.ctl .cl{font-size:var(--text-body-sm);font-weight:600;color:var(--color-text-secondary)}
+.ctl>:not(.cl){grid-column:2}
+.ctl .cl{grid-row:1 / span 3;align-self:start;padding-top:9px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:var(--radius-control);background:var(--color-bg-surface);border:1px solid var(--color-border-subtle);width:fit-content;max-width:100%}
+.seg button{border:0;background:none;padding:7px 12px;border-radius:calc(var(--radius-control) - 2px);font-size:var(--text-body-sm);font-weight:600;color:var(--color-text-secondary);cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:34px}
+.seg button:hover{background:var(--color-action-neutral-hover);color:var(--color-text-primary)}
+.seg button[aria-checked="true"]{background:var(--color-action-primary-default);color:var(--color-text-on-action)}
+.seg-curve svg{width:20px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;overflow:visible}
+.stepper{display:inline-flex;align-items:stretch;width:fit-content;border:1px solid var(--color-border-default);border-radius:var(--radius-control);background:var(--color-bg-surface);overflow:hidden}
+.stepper:focus-within{border-color:var(--color-border-focus);box-shadow:var(--shadow-focus-ring)}
+.stepper input{width:64px;border:0;background:transparent;text-align:right;font-family:var(--font-mono);font-size:16px;padding:0 2px 0 8px;outline:none;color:var(--color-text-primary)}
+.stepper .unit{display:flex;align-items:center;padding:0 8px 0 4px;font-family:var(--font-mono);font-size:14px;color:var(--color-text-tertiary)}
+.stb{width:40px;min-height:40px;border:0;background:var(--color-action-neutral-default);font-size:18px;line-height:1;cursor:pointer;color:var(--color-text-primary)}
+.stb:first-child{border-right:1px solid var(--color-border-subtle)}
+.stb:last-child{border-left:1px solid var(--color-border-subtle)}
+.stb:hover:not(:disabled){background:var(--color-action-neutral-hover)}
+.stb:disabled{opacity:.35;cursor:default}
+.ctl .hint{font-size:12px;color:var(--color-text-tertiary)}
+.hexf{display:flex;align-items:center;gap:8px}
+.hexf .swpick{width:36px;height:36px;border-radius:var(--radius-control);box-shadow:none;border:1px solid var(--color-border-default);background:var(--color-bg-surface);display:grid;place-items:center}
+.hexf .chip-c{width:20px;height:20px;border-radius:6px;pointer-events:none}
+.hexin{width:104px;min-height:36px;border:1px solid var(--color-border-default);border-radius:var(--radius-control);background:var(--color-bg-surface);font-family:var(--font-mono);font-size:16px;padding:0 10px;color:var(--color-text-primary);text-transform:lowercase}
+.hexin:focus{outline:none;border-color:var(--color-border-focus);box-shadow:var(--shadow-focus-ring)}
+.hexin.bad{border-color:var(--color-border-danger)}
+.swb{width:32px;height:32px}
+@media (max-width:47.99rem){
+  .ctl{grid-template-columns:1fr}
+  .ctl>:not(.cl){grid-column:1}
+  .ctl .cl{grid-row:auto;padding-top:0}
+  .seg{width:100%}
+  .seg button{flex:1 1 auto;justify-content:center}
+}
+.seg-curve{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+.seg-curve button{justify-content:flex-start}
+#cuReset{padding:10px 4px;margin:-10px -4px -10px auto}
+/* keep the preview in view while you tweak the controls */
+#drawer.has-custom #d-pv{position:sticky;top:-24px;z-index:3;box-shadow:0 8px 16px -12px rgba(0,0,0,.5)}
+@media (max-width:47.99rem){#drawer.has-custom #d-pv{height:150px;top:-20px}}
+#drawer.has-custom #d-pv{box-shadow:0 -24px 0 0 var(--color-bg-surface),0 8px 16px -12px rgba(0,0,0,.5)}

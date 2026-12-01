@@ -237,34 +237,70 @@ function boot(DATA){
     ]
    }
   };
+  CUSTOM['tw-ping'].params=[
+    {type:'color',key:'color',label:'Color'},
+    {type:'number',key:'dur',label:'Duration',unit:'s',min:0.2,max:5,step:0.1,presets:[['Fast',0.5],['Normal',1],['Slow',2]]},
+    {type:'number',key:'scale',label:'Ping size',unit:'×',min:1.2,max:4,step:0.1,presets:[['Small',1.5],['Medium',2],['Large',3]]},
+    {type:'choice',key:'ease',label:'Easing',options:EASINGS},
+  ];
   function easeToMotion(e){if(e==='linear')return'"linear"';const m=e.match(/cubic-bezier\(([^)]+)\)/);return m?'['+m[1].split(',').map(x=>x.trim()).join(', ')+']':'"easeOut"'}
   let custVals=null;
+  /* ===== Customizer controls (reusable components) =====
+     Each control: html(param, id) returns markup; bind(el, param, get, set) wires it.
+     A param looks like {type:'color'|'number'|'choice', key, label, ...}. */
+  const CURVES={'linear':'M2 18 L22 2','cubic-bezier(0,0,.2,1)':'M2 18 C6 4 12 2 22 2','cubic-bezier(.4,0,.2,1)':'M2 18 C10 18 12 2 22 2','cubic-bezier(.34,1.56,.64,1)':'M2 18 C8 -6 14 2 22 2'};
+  const fmt=(v,step)=>{const d=(String(step).split('.')[1]||'').length;return (+v).toFixed(d)};
+  const CTL={
+   color:{
+    html:(p,id)=>'<div class="sw" role="radiogroup" aria-labelledby="'+id+'-l">'+SWATCHES.map(c=>'<button type="button" role="radio" class="swb" data-c="'+c+'" style="--sw:'+c+'" aria-label="'+c+'"></button>').join('')+'</div>'+
+      '<div class="hexf"><label class="swpick" title="Pick any color"><input type="color" aria-label="Pick any color"><span class="chip-c"></span></label><input class="hexin" type="text" inputmode="text" maxlength="7" spellcheck="false" aria-label="'+p.label+' hex value"></div>',
+    bind:(el,p,get,set)=>{
+      const pick=el.querySelector('input[type=color]'),hex=el.querySelector('.hexin');
+      el.querySelectorAll('.swb').forEach(b=>b.onclick=()=>set(b.dataset.c));
+      pick.oninput=e=>set(e.target.value);
+      const commit=()=>{let v=hex.value.trim();if(!v.startsWith('#'))v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v))set(v.toLowerCase());else{hex.value=get();hex.classList.add('bad');setTimeout(()=>hex.classList.remove('bad'),600)}};
+      hex.onchange=commit;hex.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();commit()}};
+      return ()=>{const v=get();pick.value=v;if(document.activeElement!==hex)hex.value=v;el.querySelector('.chip-c').style.background=v;el.querySelectorAll('.swb').forEach(b=>b.setAttribute('aria-checked',b.dataset.c===v))};
+    }},
+   number:{
+    html:(p,id)=>(p.presets?'<div class="seg" role="radiogroup" aria-labelledby="'+id+'-l">'+p.presets.map(([n,v])=>'<button type="button" role="radio" data-v="'+v+'">'+n+'</button>').join('')+'</div>':'')+
+      '<div class="stepper"><button type="button" class="stb" data-d="-1" aria-label="Decrease '+p.label+'">−</button><input type="text" inputmode="decimal" aria-labelledby="'+id+'-l" aria-describedby="'+id+'-h"><span class="unit" aria-hidden="true">'+p.unit+'</span><button type="button" class="stb" data-d="1" aria-label="Increase '+p.label+'">+</button></div>'+
+      '<span class="hint" id="'+id+'-h">'+fmt(p.min,p.step)+' to '+fmt(p.max,p.step)+' '+p.unit+'</span>',
+    bind:(el,p,get,set)=>{
+      const inp=el.querySelector('.stepper input');
+      const clamp=v=>Math.min(p.max,Math.max(p.min,Math.round(v/p.step)*p.step));
+      const nudge=d=>set(+fmt(clamp(get()+d*p.step),p.step));
+      el.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>set(+b.dataset.v));
+      el.querySelectorAll('.stb').forEach(b=>b.onclick=()=>nudge(+b.dataset.d));
+      const commit=()=>{const v=parseFloat(inp.value.replace(',','.'));if(isNaN(v)){inp.value=fmt(get(),p.step);return}set(+fmt(clamp(v),p.step))};
+      inp.onchange=commit;
+      inp.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();nudge(e.key==='ArrowUp'?(e.shiftKey?10:1):(e.shiftKey?-10:-1))}else if(e.key==='Enter'){e.preventDefault();commit()}};
+      return ()=>{const v=get();inp.value=fmt(v,p.step);el.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',Math.abs(+b.dataset.v-v)<1e-9));el.querySelector('[data-d="-1"]').disabled=v<=p.min;el.querySelector('[data-d="1"]').disabled=v>=p.max};
+    }},
+   choice:{
+    html:(p,id)=>'<div class="seg seg-curve" role="radiogroup" aria-labelledby="'+id+'-l">'+p.options.map(([n,v])=>'<button type="button" role="radio" data-v="'+v+'"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="'+(CURVES[v]||'')+'"/></svg>'+n+'</button>').join('')+'</div>',
+    bind:(el,p,get,set)=>{
+      el.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>set(b.dataset.v));
+      return ()=>el.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===get()));
+    }},
+  };
   function renderCustom(a){
     const box=$('#d-custom');const C=CUSTOM[a.id];
+    $('#drawer').classList.toggle('has-custom',!!C);
     if(!C){box.hidden=true;box.innerHTML='';custVals=null;return}
     custVals={...C.defaults};
     box.hidden=false;
     box.innerHTML='<div class="cust-h"><strong>Customize</strong><span class="beta">Beta</span><button type="button" class="linkbtn" id="cuReset">Reset</button></div>'+
-     '<div class="cust-row"><span class="cl" id="cuColorL">Color</span><div class="sw" role="radiogroup" aria-labelledby="cuColorL">'+SWATCHES.map(c=>'<button type="button" role="radio" class="swb" data-c="'+c+'" style="--sw:'+c+'" aria-label="'+c+'"></button>').join('')+'<label class="swpick" title="Custom color"><input type="color" id="cuColor" aria-label="Custom color"></label></div></div>'+
-     '<div class="cust-row"><label class="cl" for="cuDur">Duration</label><input type="range" id="cuDur" min="0.3" max="3" step="0.1"><output id="cuDurO"></output></div>'+
-     '<div class="cust-row"><label class="cl" for="cuScale">Size of the ping</label><input type="range" id="cuScale" min="1.2" max="4" step="0.1"><output id="cuScaleO"></output></div>'+
-     '<div class="cust-row"><label class="cl" for="cuEase">Easing</label><select id="cuEase">'+EASINGS.map(([n,v])=>'<option value="'+v+'">'+n+'</option>').join('')+'</select></div>';
+      C.params.map((p,i)=>{const id='cu-'+p.key;return '<div class="ctl" data-k="'+p.key+'"><span class="cl" id="'+id+'-l">'+p.label+'</span>'+CTL[p.type].html(p,id)+'</div>'}).join('');
     const apply=()=>{
-      $('#cuColor').value=custVals.color;box.querySelectorAll('.swb').forEach(b=>b.setAttribute('aria-checked',b.dataset.c===custVals.color));
-      $('#cuDur').value=custVals.dur;$('#cuDurO').textContent=custVals.dur.toFixed(1)+' s';
-      $('#cuScale').value=custVals.scale;$('#cuScaleO').textContent='×'+custVals.scale.toFixed(1);
-      $('#cuEase').value=custVals.ease;
+      refreshers.forEach(f=>f());
       $('#d-pv').innerHTML=C.demo(custVals);
       cur={...a,stacks:C.stacks(custVals)};if(curStack>=cur.stacks.length)curStack=0;
       const t=$('#d-tabs');if(t.children.length!==cur.stacks.length){t.innerHTML='';cur.stacks.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=s.label;b.setAttribute('aria-selected',i===curStack);b.onclick=()=>{curStack=i;t.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-selected',j===i));showCode()};t.appendChild(b)})}
       showCode();
       $('#d-sub').textContent=a.src+' · '+cur.stacks.length+' stacks';
     };
-    box.querySelectorAll('.swb').forEach(b=>b.onclick=()=>{custVals.color=b.dataset.c;apply()});
-    $('#cuColor').oninput=e=>{custVals.color=e.target.value;apply()};
-    $('#cuDur').oninput=e=>{custVals.dur=+e.target.value;apply()};
-    $('#cuScale').oninput=e=>{custVals.scale=+e.target.value;apply()};
-    $('#cuEase').onchange=e=>{custVals.ease=e.target.value;apply()};
+    const refreshers=C.params.map(p=>CTL[p.type].bind(box.querySelector('.ctl[data-k="'+p.key+'"]'),p,()=>custVals[p.key],v=>{custVals[p.key]=v;apply()}));
     $('#cuReset').onclick=()=>{custVals={...C.defaults};apply()};
     apply();
   }
