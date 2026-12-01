@@ -575,3 +575,49 @@ body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!impo
   #drawer.has-custom #d-pv{grid-column:1;grid-row:1 / span 20;position:sticky;top:0;height:min(420px,calc(100vh - 160px))}
   .pv-mini{display:none!important}
 }
+
+/* ===== Customizer: previews read the values only inside .cv (the drawer), the grid keeps its defaults ===== */
+.cv{display:contents}
+.split span{animation-delay:calc(var(--i,0)*.05s)}
+.stag i{animation-delay:calc(var(--i,0)*.1s)}
+.anime i{animation-delay:calc(var(--i,0)*.08s)}
+.cv .a-bounce{animation:tw-bounce-c calc(var(--dur)*1s) infinite}
+@keyframes tw-bounce-c{0%,100%{transform:translateY(calc(var(--h)*-1%));animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}
+.cv .a-spin{border-top-color:var(--color);animation-duration:calc(var(--dur)*1s)}
+.cv .skel{animation-duration:calc(var(--dur)*1s)}
+.cv .a-fadeinup{animation:fadeInUp-c calc(var(--dur)*4.8s) cubic-bezier(0,0,.2,1) infinite}
+@keyframes fadeInUp-c{0%{opacity:0;transform:translateY(calc(var(--dist)*1px))}30%,85%{opacity:1;transform:none}100%{opacity:0}}
+.cv .a-headshake{animation:headShake-c calc(var(--dur)*1.8s) ease-in-out infinite}
+@keyframes headShake-c{0%{transform:translateX(0)}6.5%{transform:translateX(calc(var(--amp)*-1px)) rotateY(-9deg)}18.5%{transform:translateX(calc(var(--amp)*.83px)) rotateY(7deg)}31.5%{transform:translateX(calc(var(--amp)*-.5px)) rotateY(-5deg)}43.5%{transform:translateX(calc(var(--amp)*.33px)) rotateY(3deg)}50%,100%{transform:translateX(0)}}
+.cv .a-scaleup{animation:scaleup-c calc(var(--dur)*5s) cubic-bezier(.39,.575,.565,1) infinite}
+@keyframes scaleup-c{0%{transform:scale(var(--from))}35%,85%{transform:scale(1)}100%{transform:scale(var(--from))}}
+.cv .a-grow{animation:hvr-grow-c calc(var(--dur)*8s) ease infinite}
+@keyframes hvr-grow-c{0%,40%{transform:scale(1)}50%,90%{transform:scale(var(--sc))}100%{transform:scale(1)}}
+.cv .marq .track{animation-duration:calc(var(--dur)*.4s)}
+.cv .shim-btn{background:linear-gradient(110deg,#202327 40%,color-mix(in srgb,var(--color) 45%,#202327) 50%,#202327 60%);background-size:200% 100%;animation-duration:calc(var(--dur)*.8s)}
+.cv .tge span{animation-duration:calc(var(--dur)*8s)}
+.cv .split span{animation-delay:calc(var(--i,0)*var(--delay)*1ms);animation-duration:calc(var(--dur)*6s)}
+.cv .tshim{animation-duration:calc(var(--dur)*1s)}
+.cv .a-spring{animation-name:springTap-c}
+@keyframes springTap-c{0%,30%{transform:scale(1)}36%{transform:scale(var(--press))}44%{transform:scale(calc(1 + (1 - var(--press))*.75))}52%{transform:scale(.98)}60%,100%{transform:scale(1)}}
+.cv .stag i{animation-name:staggerUp-c;animation-delay:calc(var(--i,0)*var(--st)*1s);animation-duration:calc(var(--dur)*4.3s)}
+@keyframes staggerUp-c{0%{opacity:0;transform:translateY(calc(var(--dist)*.75px))}20%,80%{opacity:1;transform:none}100%{opacity:0}}
+.cv .anime i{animation-delay:calc(var(--i,0)*var(--st)*1ms)}
+.cv .alist i:nth-child(1),.cv .alist i:nth-child(2){animation-duration:calc(var(--dur)*12ms)}
+.cv .ldots i{background:var(--color);animation-duration:calc(var(--dur)*1s)}
+.cv .ring{border-top-color:var(--color);border-right-color:var(--color);animation-duration:calc(var(--dur)*.4s)}
+.cv .morph{background:var(--color);animation-duration:calc(var(--dur)*1s)}
+.cv .gspin i{background:var(--color);animation-duration:calc(var(--dur)*1s)}
+.cv .a-springx{animation-name:springX-c}
+@keyframes springX-c{0%{transform:translateX(calc(var(--dist)*-.5px))}35%{transform:translateX(calc(var(--dist)*.58px))}50%{transform:translateX(calc(var(--dist)*.43px))}62%{transform:translateX(calc(var(--dist)*.53px))}72%,100%{transform:translateX(calc(var(--dist)*.5px))}}
+.cv .a-flutter{animation-duration:calc(var(--dur)*4.8s)}
+.cv .cmp .x{animation-duration:calc(var(--dur)*10ms)}
+.cv .o-submit{animation-name:oSubW-c}
+@keyframes oSubW-c{0%,18%{width:132px;background:var(--color)}28%,58%{width:40px;background:var(--color)}64%,88%{width:40px;background:var(--color-action-success-default)}100%{width:132px;background:var(--color)}}
+.cv .o-tabs i{animation-duration:calc(var(--dur)*10.7s);animation-timing-function:var(--ease)}
+.cv .o-switch{animation-name:oSwT-c}
+@keyframes oSwT-c{0%,30%{background:var(--color-border-strong)}45%,80%{background:var(--color)}95%,100%{background:var(--color-border-strong)}}
+.cv .o-copy .c2{color:var(--color)}
+.cv .o-bubble .d i{animation-duration:calc(var(--dur)*1s)}
+.fixnote{margin-top:-12px}
+.ctabs button.live::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--color-action-primary-default);margin-left:6px;vertical-align:2px}

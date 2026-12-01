@@ -86,7 +86,7 @@ function boot(DATA){
     gridList.slice(gridShown,gridShown+BATCH).forEach(a=>{
       const ti=techIndex(a);
       const c=document.createElement('button');c.type='button';c.className='card';c.setAttribute('aria-label',a.name+', from '+a.src+'. Open details');
-      c.innerHTML='<div class="pv">'+a.demo+(a.approx?'<span class="approx">approx.</span>':'')+'</div><div class="body"><h3>'+esc(a.name)+'</h3><div class="src">'+esc(a.src)+'</div><div class="tags">'+a.plat.map(p=>'<span class="tag'+(p==='App'?' app':'')+'">'+p+'</span>').join('')+'<span class="tag '+bcls[a.beh]+'">'+a.beh+'</span>'+(a.beta?'<span class="tag beta">Beta</span>':'')+(CUSTOM[a.id]?'<span class="tag cust">Customizable</span>':'')+'</div><div class="stacks">'+(state.f.tech.size&&ti>0?'<span class="incl">Includes '+esc(a.stacks[ti].label)+' version</span>':a.stacks.length>1?a.stacks.length+' stacks: '+a.stacks.map(s=>s.label.replace(/ \(.+\)/,'')).slice(0,4).join(', ')+(a.stacks.length>4?'…':''):esc(a.stacks[0].label.replace(/ \(.+\)/,'')))+'</div></div>';
+      c.innerHTML='<div class="pv">'+a.demo+(a.approx?'<span class="approx">approx.</span>':'')+'</div><div class="body"><h3>'+esc(a.name)+'</h3><div class="src">'+esc(a.src)+'</div><div class="tags">'+a.plat.map(p=>'<span class="tag'+(p==='App'?' app':'')+'">'+p+'</span>').join('')+'<span class="tag '+bcls[a.beh]+'">'+a.beh+'</span>'+(a.beta?'<span class="tag beta">Beta</span>':'')+((CUSTOM[a.id]||a.custom)?'<span class="tag cust">Customizable</span>':'')+'</div><div class="stacks">'+(state.f.tech.size&&ti>0?'<span class="incl">Includes '+esc(a.stacks[ti].label)+' version</span>':a.stacks.length>1?a.stacks.length+' stacks: '+a.stacks.map(s=>s.label.replace(/ \(.+\)/,'')).slice(0,4).join(', ')+(a.stacks.length>4?'…':''):esc(a.stacks[0].label.replace(/ \(.+\)/,'')))+'</div></div>';
       c.onclick=()=>openDrawer(a,c);
       c.onmouseenter=c.onfocus=()=>c.classList.add('live');
       c.onmouseleave=c.onblur=()=>c.classList.remove('live');
@@ -139,7 +139,7 @@ function boot(DATA){
     $('#d-note').textContent=a.beta?'Beta: made by Motiondex. Tell us on LinkedIn if something breaks.':a.approx?'The preview imitates the effect with CSS. The code is the library\'s original.':'Live CSS preview. Check the license before using it in a commercial product.';
     $('#scrim').hidden=false;$('#drawer').hidden=false;$('.dscroll').scrollTop=0;lock(true);$('#d-close').focus();
   }
-  function showCode(){const s=cur.stacks[curStack];const dp=stackDeps(cur,curStack);$('#d-deps').textContent=(dp.length?dp.join(', '):'None')+' ('+s.label+' version)';$('#d-lang').textContent=s.lang;$('#d-code').textContent=s.code;$('#d-copy').textContent='Copy '+s.label.replace(/ \(.+\)/,'')+' code'}
+  function showCode(){const s=cur.stacks[curStack];const dp=stackDeps(cur,curStack);$('#d-deps').textContent=(dp.length?dp.join(', '):'None')+' ('+s.label+' version)';$('#d-lang').textContent=s.lang;$('#d-code').textContent=s.code;$('#d-fixnote').hidden=!(custVals&&s.fixed);$('#d-copy').textContent='Copy '+s.label.replace(/ \(.+\)/,'')+' code'}
   function closeAll(){if(typeof closeLaw==='function')closeLaw();if(!$('#drawer').hidden){$('#drawer').hidden=true;lastFocus&&lastFocus.focus()}if(!$('#sheet').hidden){$('#sheet').hidden=true;$('#openSheet').focus()}$('#scrim').hidden=true;lock(false)}
   $('#d-close').onclick=closeAll;$('#scrim').onclick=closeAll;
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
@@ -247,7 +247,7 @@ function boot(DATA){
   /* ===== Customizer controls (reusable components) =====
      Each control: html(param, id) returns markup; bind(el, param, get, set) wires it.
      A param looks like {type:'color'|'number'|'choice', key, label, ...}. */
-  const CURVES={'linear':'M2 18 L22 2','cubic-bezier(0,0,.2,1)':'M2 18 C6 4 12 2 22 2','cubic-bezier(.4,0,.2,1)':'M2 18 C10 18 12 2 22 2','cubic-bezier(.34,1.56,.64,1)':'M2 18 C8 -6 14 2 22 2'};
+  const CURVES={'cubic-bezier(.3,1.35,.5,1)':'M2 18 C8 -4 12 2 22 2','linear':'M2 18 L22 2','cubic-bezier(0,0,.2,1)':'M2 18 C6 4 12 2 22 2','cubic-bezier(.4,0,.2,1)':'M2 18 C10 18 12 2 22 2','cubic-bezier(.34,1.56,.64,1)':'M2 18 C8 -6 14 2 22 2'};
   const fmt=(v,step)=>{const d=(String(step).split('.')[1]||'').length;return (+v).toFixed(d)};
   const CTL={
    color:{
@@ -295,8 +295,21 @@ function boot(DATA){
     pvIO.observe($('#d-pv'));
   }
   (splitMQ.addEventListener?splitMQ.addEventListener('change',()=>watchPreview()):splitMQ.addListener(()=>watchPreview()));
+  /* Generic customizer built from data/animations.json:
+     custom.params says which controls apply; a stack's `tpl` holds its code with «tokens» (e.g. «dur», «dist*1000»).
+     Stacks without a tpl keep the library defaults and say so. */
+  function fillTpl(tpl,v){return tpl.replace(/«(\w+)(?:\*([\d.]+))?»/g,(m,k,mul)=>{let x=v[k];if(typeof x==='number'){x=mul?Math.round(x*+mul*10)/10:x;x=String(+x.toFixed(3))}return x})}
+  function genCustom(a){
+    const X=a.custom;if(!X)return null;
+    return {
+      params:X.params,
+      defaults:Object.fromEntries(X.params.map(p=>[p.key,p.default])),
+      demo:v=>'<div class="cv" style="'+X.params.map(p=>'--'+p.key+':'+v[p.key]).join(';')+'">'+a.demo+'</div>',
+      stacks:v=>a.stacks.map(s=>s.tpl?{...s,code:fillTpl(s.tpl,v)}:{...s,fixed:true}),
+    };
+  }
   function renderCustom(a){
-    const box=$('#d-custom');const C=CUSTOM[a.id];
+    const box=$('#d-custom');const C=CUSTOM[a.id]||genCustom(a);
     $('#drawer').classList.toggle('has-custom',!!C);
     if(!C){box.hidden=true;box.innerHTML='';custVals=null;watchPreview();return}
     custVals={...C.defaults};
@@ -309,7 +322,8 @@ function boot(DATA){
       cur={...a,stacks:C.stacks(custVals)};if(curStack>=cur.stacks.length)curStack=0;
       const t=$('#d-tabs');if(t.children.length!==cur.stacks.length){t.innerHTML='';cur.stacks.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=s.label;b.setAttribute('aria-selected',i===curStack);b.onclick=()=>{curStack=i;t.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-selected',j===i));showCode()};t.appendChild(b)})}
       showCode();
-      $('#d-sub').textContent=a.src+' · '+cur.stacks.length+' stacks';
+      [...$('#d-tabs').children].forEach((b,i)=>b.classList.toggle('live',!!cur.stacks[i]&&!cur.stacks[i].fixed));
+      $('#d-sub').textContent=a.src+' · '+cur.stacks.length+(cur.stacks.length>1?' stacks':' stack');
     };
     const refreshers=C.params.map(p=>CTL[p.type].bind(box.querySelector('.ctl[data-k="'+p.key+'"]'),p,()=>custVals[p.key],v=>{custVals[p.key]=v;apply()}));
     $('#cuReset').onclick=()=>{custVals={...C.defaults};apply()};
@@ -406,7 +420,8 @@ function boot(DATA){
 
 (function(){
   if(window.__MOTIONDEX__)return boot(window.__MOTIONDEX__);
-  Promise.all([fetch('data/animations.json').then(r=>r.json()),fetch('data/psychology.json').then(r=>r.json())])
+  const V=(document.currentScript&&new URL(document.currentScript.src).searchParams.get('v'))||'';const q=V?'?v='+V:'';
+  Promise.all([fetch('data/animations.json'+q).then(r=>r.json()),fetch('data/psychology.json'+q).then(r=>r.json())])
     .then(([a,p])=>boot({...a,psychology:p}))
     .catch(()=>{const g=document.getElementById('grid');if(g)g.innerHTML='<div class="empty"><strong>Couldn\'t load the animations.</strong><span>Check your connection and reload the page.</span></div>'});
 })();

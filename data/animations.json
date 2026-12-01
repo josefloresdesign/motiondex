@@ -26,9 +26,62 @@
         {
           "label": "CSS",
           "lang": "css",
-          "code": "@keyframes bounce {\n  0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(.8,0,1,1); }\n  50% { transform: none; animation-timing-function: cubic-bezier(0,0,.2,1); }\n}\n.bounce { animation: bounce 1s infinite; }\n@media (prefers-reduced-motion: reduce) { .bounce { animation: none; } }"
+          "code": "@keyframes bounce {\n  0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(.8,0,1,1); }\n  50% { transform: none; animation-timing-function: cubic-bezier(0,0,.2,1); }\n}\n.bounce { animation: bounce 1s infinite; }\n@media (prefers-reduced-motion: reduce) { .bounce { animation: none; } }",
+          "tpl": "@keyframes bounce {\n  0%, 100% { transform: translateY(-«h»%); animation-timing-function: cubic-bezier(.8,0,1,1); }\n  50% { transform: none; animation-timing-function: cubic-bezier(0,0,.2,1); }\n}\n.bounce { animation: bounce «dur»s infinite; }\n@media (prefers-reduced-motion: reduce) { .bounce { animation: none; } }"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 1,
+            "min": 0.4,
+            "max": 3,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                0.6
+              ],
+              [
+                "Normal",
+                1
+              ],
+              [
+                "Slow",
+                1.6
+              ]
+            ]
+          },
+          {
+            "type": "number",
+            "key": "h",
+            "label": "Jump height",
+            "unit": "%",
+            "default": 25,
+            "min": 10,
+            "max": 50,
+            "step": 5,
+            "presets": [
+              [
+                "Low",
+                15
+              ],
+              [
+                "Normal",
+                25
+              ],
+              [
+                "High",
+                40
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tw-ping",
@@ -82,12 +135,14 @@
         {
           "label": "CSS",
           "lang": "css",
-          "code": ".spinner {\n  width: 36px; height: 36px; border-radius: 50%;\n  border: 4px solid #e4d9fe; border-top-color: #7d49f8;\n  animation: spin 1s linear infinite;\n}\n@keyframes spin { to { transform: rotate(360deg); } }"
+          "code": ".spinner {\n  width: 36px; height: 36px; border-radius: 50%;\n  border: 4px solid #e4d9fe; border-top-color: #7d49f8;\n  animation: spin 1s linear infinite;\n}\n@keyframes spin { to { transform: rotate(360deg); } }",
+          "tpl": ".spinner {\n  width: 36px; height: 36px; border-radius: 50%;\n  border: 4px solid #e4d9fe; border-top-color: «color»;\n  animation: spin «dur»s linear infinite;\n}\n@keyframes spin { to { transform: rotate(360deg); } }"
         },
         {
           "label": "React Native",
           "lang": "tsx",
-          "code": "import { ActivityIndicator } from \"react-native\";\n\n<ActivityIndicator size=\"large\" color=\"#7d49f8\" />"
+          "code": "import { ActivityIndicator } from \"react-native\";\n\n<ActivityIndicator size=\"large\" color=\"#7d49f8\" />",
+          "tpl": "import { ActivityIndicator } from \"react-native\";\n\n<ActivityIndicator size=\"large\" color=\"«color»\" />"
         },
         {
           "label": "SwiftUI",
@@ -104,7 +159,41 @@
           "lang": "kotlin",
           "code": "CircularProgressIndicator()"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "color",
+            "key": "color",
+            "label": "Color",
+            "default": "#7d49f8"
+          },
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 1,
+            "min": 0.3,
+            "max": 3,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                0.6
+              ],
+              [
+                "Normal",
+                1
+              ],
+              [
+                "Slow",
+                1.6
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tw-pulse",
@@ -132,9 +221,38 @@
         {
           "label": "CSS",
           "lang": "css",
-          "code": "@keyframes pulse { 50% { opacity: .5; } }\n.skeleton { animation: pulse 2s cubic-bezier(.4,0,.6,1) infinite; }\n.skeleton .line { height: 8px; border-radius: 4px; background: #e5e7eb; }"
+          "code": "@keyframes pulse { 50% { opacity: .5; } }\n.skeleton { animation: pulse 2s cubic-bezier(.4,0,.6,1) infinite; }\n.skeleton .line { height: 8px; border-radius: 4px; background: #e5e7eb; }",
+          "tpl": "@keyframes pulse { 50% { opacity: .5; } }\n.skeleton { animation: pulse «dur»s cubic-bezier(.4,0,.6,1) infinite; }\n.skeleton .line { height: 8px; border-radius: 4px; background: #e5e7eb; }"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 2,
+            "min": 0.5,
+            "max": 4,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                1
+              ],
+              [
+                "Normal",
+                2
+              ],
+              [
+                "Slow",
+                3
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ac-fadeinup",
@@ -163,7 +281,8 @@
         {
           "label": "CSS",
           "lang": "css",
-          "code": "@keyframes fade-in-up {\n  from { opacity: 0; transform: translateY(16px); }\n  to   { opacity: 1; transform: none; }\n}\n.fade-in-up { animation: fade-in-up .5s cubic-bezier(0,0,.2,1) both; }\n\n@media (prefers-reduced-motion: reduce) {\n  .fade-in-up { animation: none; }\n}"
+          "code": "@keyframes fade-in-up {\n  from { opacity: 0; transform: translateY(16px); }\n  to   { opacity: 1; transform: none; }\n}\n.fade-in-up { animation: fade-in-up .5s cubic-bezier(0,0,.2,1) both; }\n\n@media (prefers-reduced-motion: reduce) {\n  .fade-in-up { animation: none; }\n}",
+          "tpl": "@keyframes fade-in-up {\n  from { opacity: 0; transform: translateY(«dist»px); }\n  to   { opacity: 1; transform: none; }\n}\n.fade-in-up { animation: fade-in-up «dur»s cubic-bezier(0,0,.2,1) both; }\n\n@media (prefers-reduced-motion: reduce) {\n  .fade-in-up { animation: none; }\n}"
         },
         {
           "label": "Tailwind v4",
@@ -171,7 +290,8 @@
           "deps": [
             "tailwindcss"
           ],
-          "code": "/* app.css */\n@theme {\n  --animate-fade-in-up: fade-in-up .5s cubic-bezier(0,0,.2,1) both;\n  @keyframes fade-in-up {\n    from { opacity: 0; transform: translateY(16px); }\n    to   { opacity: 1; transform: none; }\n  }\n}\n\n<h1 class=\"animate-fade-in-up motion-reduce:animate-none\">Hello</h1>"
+          "code": "/* app.css */\n@theme {\n  --animate-fade-in-up: fade-in-up .5s cubic-bezier(0,0,.2,1) both;\n  @keyframes fade-in-up {\n    from { opacity: 0; transform: translateY(16px); }\n    to   { opacity: 1; transform: none; }\n  }\n}\n\n<h1 class=\"animate-fade-in-up motion-reduce:animate-none\">Hello</h1>",
+          "tpl": "/* app.css */\n@theme {\n  --animate-fade-in-up: fade-in-up «dur»s cubic-bezier(0,0,.2,1) both;\n  @keyframes fade-in-up {\n    from { opacity: 0; transform: translateY(«dist»px); }\n    to   { opacity: 1; transform: none; }\n  }\n}\n\n<h1 class=\"animate-fade-in-up motion-reduce:animate-none\">Hello</h1>"
         },
         {
           "label": "React (Motion)",
@@ -179,12 +299,14 @@
           "deps": [
             "motion"
           ],
-          "code": "import { motion } from \"motion/react\";\n\n<motion.h1\n  initial={{ opacity: 0, y: 16 }}\n  animate={{ opacity: 1, y: 0 }}\n  transition={{ duration: 0.5, ease: \"easeOut\" }}\n>\n  Hello\n</motion.h1>"
+          "code": "import { motion } from \"motion/react\";\n\n<motion.h1\n  initial={{ opacity: 0, y: 16 }}\n  animate={{ opacity: 1, y: 0 }}\n  transition={{ duration: 0.5, ease: \"easeOut\" }}\n>\n  Hello\n</motion.h1>",
+          "tpl": "import { motion } from \"motion/react\";\n\n<motion.h1\n  initial={{ opacity: 0, y: «dist» }}\n  animate={{ opacity: 1, y: 0 }}\n  transition={{ duration: «dur», ease: \"easeOut\" }}\n>\n  Hello\n</motion.h1>"
         },
         {
           "label": "SwiftUI",
           "lang": "swift",
-          "code": "@State private var shown = false\n\nText(\"Hello\")\n  .opacity(shown ? 1 : 0)\n  .offset(y: shown ? 0 : 16)\n  .animation(.easeOut(duration: 0.5), value: shown)\n  .onAppear { shown = true }"
+          "code": "@State private var shown = false\n\nText(\"Hello\")\n  .opacity(shown ? 1 : 0)\n  .offset(y: shown ? 0 : 16)\n  .animation(.easeOut(duration: 0.5), value: shown)\n  .onAppear { shown = true }",
+          "tpl": "@State private var shown = false\n\nText(\"Hello\")\n  .opacity(shown ? 1 : 0)\n  .offset(y: shown ? 0 : «dist»)\n  .animation(.easeOut(duration: «dur»), value: shown)\n  .onAppear { shown = true }"
         },
         {
           "label": "Flutter",
@@ -192,14 +314,68 @@
           "deps": [
             "flutter_animate"
           ],
-          "code": "// flutter pub add flutter_animate\nText(\"Hello\")\n  .animate()\n  .fadeIn(duration: 500.ms)\n  .slideY(begin: 0.2, curve: Curves.easeOut);"
+          "code": "// flutter pub add flutter_animate\nText(\"Hello\")\n  .animate()\n  .fadeIn(duration: 500.ms)\n  .slideY(begin: 0.2, curve: Curves.easeOut);",
+          "tpl": "// flutter pub add flutter_animate\nText(\"Hello\")\n  .animate()\n  .fadeIn(duration: «dur*1000».ms)\n  .slideY(begin: 0.2, curve: Curves.easeOut);"
         },
         {
           "label": "Compose",
           "lang": "kotlin",
-          "code": "var visible by remember { mutableStateOf(false) }\nLaunchedEffect(Unit) { visible = true }\n\nAnimatedVisibility(\n  visible = visible,\n  enter = fadeIn(tween(500)) + slideInVertically(tween(500)) { it / 4 }\n) {\n  Text(\"Hello\")\n}"
+          "code": "var visible by remember { mutableStateOf(false) }\nLaunchedEffect(Unit) { visible = true }\n\nAnimatedVisibility(\n  visible = visible,\n  enter = fadeIn(tween(500)) + slideInVertically(tween(500)) { it / 4 }\n) {\n  Text(\"Hello\")\n}",
+          "tpl": "var visible by remember { mutableStateOf(false) }\nLaunchedEffect(Unit) { visible = true }\n\nAnimatedVisibility(\n  visible = visible,\n  enter = fadeIn(tween(«dur*1000»)) + slideInVertically(tween(«dur*1000»)) { it / 4 }\n) {\n  Text(\"Hello\")\n}"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 0.5,
+            "min": 0.2,
+            "max": 2,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                0.3
+              ],
+              [
+                "Normal",
+                0.5
+              ],
+              [
+                "Slow",
+                1
+              ]
+            ]
+          },
+          {
+            "type": "number",
+            "key": "dist",
+            "label": "Distance",
+            "unit": "px",
+            "default": 16,
+            "min": 4,
+            "max": 64,
+            "step": 4,
+            "presets": [
+              [
+                "Subtle",
+                8
+              ],
+              [
+                "Normal",
+                16
+              ],
+              [
+                "Far",
+                32
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ac-headshake",
@@ -227,9 +403,62 @@
         {
           "label": "CSS",
           "lang": "css",
-          "code": "@keyframes head-shake {\n  0% { transform: translateX(0); }\n  6.5% { transform: translateX(-6px) rotateY(-9deg); }\n  18.5% { transform: translateX(5px) rotateY(7deg); }\n  31.5% { transform: translateX(-3px) rotateY(-5deg); }\n  43.5% { transform: translateX(2px) rotateY(3deg); }\n  50% { transform: translateX(0); }\n}\n.head-shake { animation: head-shake 1s ease-in-out; }"
+          "code": "@keyframes head-shake {\n  0% { transform: translateX(0); }\n  6.5% { transform: translateX(-6px) rotateY(-9deg); }\n  18.5% { transform: translateX(5px) rotateY(7deg); }\n  31.5% { transform: translateX(-3px) rotateY(-5deg); }\n  43.5% { transform: translateX(2px) rotateY(3deg); }\n  50% { transform: translateX(0); }\n}\n.head-shake { animation: head-shake 1s ease-in-out; }",
+          "tpl": "@keyframes head-shake {\n  0% { transform: translateX(0); }\n  6.5% { transform: translateX(-«amp»px) rotateY(-9deg); }\n  18.5% { transform: translateX(«amp*0.83»px) rotateY(7deg); }\n  31.5% { transform: translateX(-«amp*0.5»px) rotateY(-5deg); }\n  43.5% { transform: translateX(«amp*0.33»px) rotateY(3deg); }\n  50% { transform: translateX(0); }\n}\n.head-shake { animation: head-shake «dur»s ease-in-out; }"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 1,
+            "min": 0.4,
+            "max": 2,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                0.6
+              ],
+              [
+                "Normal",
+                1
+              ],
+              [
+                "Slow",
+                1.5
+              ]
+            ]
+          },
+          {
+            "type": "number",
+            "key": "amp",
+            "label": "Shake strength",
+            "unit": "px",
+            "default": 6,
+            "min": 2,
+            "max": 16,
+            "step": 1,
+            "presets": [
+              [
+                "Soft",
+                3
+              ],
+              [
+                "Normal",
+                6
+              ],
+              [
+                "Strong",
+                10
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "an-scaleup",
@@ -250,9 +479,62 @@
         {
           "label": "CSS",
           "lang": "css",
-          "code": ".scale-up-center {\n  animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;\n}\n@keyframes scale-up-center {\n  0%   { transform: scale(0.5); }\n  100% { transform: scale(1); }\n}"
+          "code": ".scale-up-center {\n  animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;\n}\n@keyframes scale-up-center {\n  0%   { transform: scale(0.5); }\n  100% { transform: scale(1); }\n}",
+          "tpl": ".scale-up-center {\n  animation: scale-up-center «dur»s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;\n}\n@keyframes scale-up-center {\n  0%   { transform: scale(«from»); }\n  100% { transform: scale(1); }\n}"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 0.4,
+            "min": 0.2,
+            "max": 1.5,
+            "step": 0.05,
+            "presets": [
+              [
+                "Fast",
+                0.25
+              ],
+              [
+                "Normal",
+                0.4
+              ],
+              [
+                "Slow",
+                0.8
+              ]
+            ]
+          },
+          {
+            "type": "number",
+            "key": "from",
+            "label": "Start size",
+            "unit": "×",
+            "default": 0.5,
+            "min": 0,
+            "max": 0.9,
+            "step": 0.1,
+            "presets": [
+              [
+                "From 0",
+                0
+              ],
+              [
+                "Half",
+                0.5
+              ],
+              [
+                "Subtle",
+                0.8
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "hv-grow",
@@ -273,7 +555,8 @@
         {
           "label": "CSS",
           "lang": "css",
-          "code": ".hvr-grow {\n  display: inline-block;\n  transform: perspective(1px) translateZ(0);\n  transition: transform .3s;\n}\n.hvr-grow:hover,\n.hvr-grow:focus-visible { transform: scale(1.1); }"
+          "code": ".hvr-grow {\n  display: inline-block;\n  transform: perspective(1px) translateZ(0);\n  transition: transform .3s;\n}\n.hvr-grow:hover,\n.hvr-grow:focus-visible { transform: scale(1.1); }",
+          "tpl": ".hvr-grow {\n  display: inline-block;\n  transform: perspective(1px) translateZ(0);\n  transition: transform «dur»s;\n}\n.hvr-grow:hover,\n.hvr-grow:focus-visible { transform: scale(«sc»); }"
         },
         {
           "label": "Tailwind",
@@ -281,9 +564,62 @@
           "deps": [
             "tailwindcss"
           ],
-          "code": "<button class=\"transition-transform duration-300 hover:scale-110 focus-visible:scale-110 motion-reduce:transition-none\">\n  Hover me\n</button>"
+          "code": "<button class=\"transition-transform duration-300 hover:scale-110 focus-visible:scale-110 motion-reduce:transition-none\">\n  Hover me\n</button>",
+          "tpl": "<button class=\"transition-transform duration-[«dur*1000»ms] hover:scale-[«sc»] focus-visible:scale-[«sc»] motion-reduce:transition-none\">\n  Hover me\n</button>"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "sc",
+            "label": "Grow to",
+            "unit": "×",
+            "default": 1.1,
+            "min": 1.02,
+            "max": 1.5,
+            "step": 0.02,
+            "presets": [
+              [
+                "Subtle",
+                1.04
+              ],
+              [
+                "Normal",
+                1.1
+              ],
+              [
+                "Big",
+                1.2
+              ]
+            ]
+          },
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 0.3,
+            "min": 0.1,
+            "max": 1,
+            "step": 0.05,
+            "presets": [
+              [
+                "Fast",
+                0.15
+              ],
+              [
+                "Normal",
+                0.3
+              ],
+              [
+                "Slow",
+                0.5
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mu-marquee",
@@ -308,9 +644,38 @@
         {
           "label": "React (Magic UI)",
           "lang": "tsx",
-          "code": "// npx shadcn@latest add \"https://magicui.design/r/marquee\"\nimport { Marquee } from \"@/components/magicui/marquee\";\n\n<Marquee pauseOnHover className=\"[--duration:20s]\">\n  {logos.map((l) => <img key={l.name} src={l.src} alt={l.name} />)}\n</Marquee>"
+          "code": "// npx shadcn@latest add \"https://magicui.design/r/marquee\"\nimport { Marquee } from \"@/components/magicui/marquee\";\n\n<Marquee pauseOnHover className=\"[--duration:20s]\">\n  {logos.map((l) => <img key={l.name} src={l.src} alt={l.name} />)}\n</Marquee>",
+          "tpl": "// npx shadcn@latest add \"https://magicui.design/r/marquee\"\nimport { Marquee } from \"@/components/magicui/marquee\";\n\n<Marquee pauseOnHover className=\"[--duration:«dur»s]\">\n  {logos.map((l) => <img key={l.name} src={l.src} alt={l.name} />)}\n</Marquee>"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Loop duration",
+            "unit": "s",
+            "default": 20,
+            "min": 5,
+            "max": 60,
+            "step": 1,
+            "presets": [
+              [
+                "Fast",
+                10
+              ],
+              [
+                "Normal",
+                20
+              ],
+              [
+                "Slow",
+                40
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mu-shimmer",
@@ -334,9 +699,44 @@
         {
           "label": "React (Magic UI)",
           "lang": "tsx",
-          "code": "// npx shadcn@latest add \"https://magicui.design/r/shimmer-button\"\nimport { ShimmerButton } from \"@/components/magicui/shimmer-button\";\n\n<ShimmerButton>Start for free</ShimmerButton>"
+          "code": "// npx shadcn@latest add \"https://magicui.design/r/shimmer-button\"\nimport { ShimmerButton } from \"@/components/magicui/shimmer-button\";\n\n<ShimmerButton>Start for free</ShimmerButton>",
+          "tpl": "// npx shadcn@latest add \"https://magicui.design/r/shimmer-button\"\nimport { ShimmerButton } from \"@/components/magicui/shimmer-button\";\n\n<ShimmerButton shimmerColor=\"«color»\" shimmerDuration=\"«dur»s\">Start for free</ShimmerButton>"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "color",
+            "key": "color",
+            "label": "Shimmer color",
+            "default": "#ffffff"
+          },
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 3,
+            "min": 1,
+            "max": 6,
+            "step": 0.5,
+            "presets": [
+              [
+                "Fast",
+                2
+              ],
+              [
+                "Normal",
+                3
+              ],
+              [
+                "Slow",
+                5
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "at-textgen",
@@ -360,9 +760,38 @@
         {
           "label": "React (Aceternity)",
           "lang": "tsx",
-          "code": "import { TextGenerateEffect } from \"@/components/ui/text-generate-effect\";\n\n<TextGenerateEffect words=\"Design that explains itself\" />"
+          "code": "import { TextGenerateEffect } from \"@/components/ui/text-generate-effect\";\n\n<TextGenerateEffect words=\"Design that explains itself\" />",
+          "tpl": "import { TextGenerateEffect } from \"@/components/ui/text-generate-effect\";\n\n<TextGenerateEffect words=\"Design that explains itself\" duration={«dur»} />"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Word fade",
+            "unit": "s",
+            "default": 0.5,
+            "min": 0.1,
+            "max": 2,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                0.3
+              ],
+              [
+                "Normal",
+                0.5
+              ],
+              [
+                "Slow",
+                1
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "rb-split",
@@ -380,14 +809,67 @@
       "lic": "MIT + Commons Clause",
       "url": "https://reactbits.dev/text-animations/split-text",
       "sec": "Text Animations › Split Text",
-      "demo": "<div class=\"d-txt split\"><span style=\"animation-delay:0s\">H</span><span style=\"animation-delay:0.05s\">e</span><span style=\"animation-delay:0.1s\">l</span><span style=\"animation-delay:0.15000000000000002s\">l</span><span style=\"animation-delay:0.2s\">o</span><span style=\"animation-delay:0.25s\">,</span><span style=\"animation-delay:0.30000000000000004s\">&nbsp;</span><span style=\"animation-delay:0.35000000000000003s\">w</span><span style=\"animation-delay:0.4s\">o</span><span style=\"animation-delay:0.45s\">r</span><span style=\"animation-delay:0.5s\">l</span><span style=\"animation-delay:0.55s\">d</span></div>",
+      "demo": "<div class=\"d-txt split\"><span style=\"--i:0\">H</span><span style=\"--i:1\">e</span><span style=\"--i:2\">l</span><span style=\"--i:3\">l</span><span style=\"--i:4\">o</span><span style=\"--i:5\">,</span><span style=\"--i:6\">&nbsp;</span><span style=\"--i:7\">w</span><span style=\"--i:8\">o</span><span style=\"--i:9\">r</span><span style=\"--i:10\">l</span><span style=\"--i:11\">d</span></div>",
       "stacks": [
         {
           "label": "React (React Bits)",
           "lang": "tsx",
-          "code": "import SplitText from \"./SplitText\";\n\n<SplitText\n  text=\"Hello, world\"\n  delay={50}\n  duration={0.6}\n  splitType=\"chars\"\n/>"
+          "code": "import SplitText from \"./SplitText\";\n\n<SplitText\n  text=\"Hello, world\"\n  delay={50}\n  duration={0.6}\n  splitType=\"chars\"\n/>",
+          "tpl": "import SplitText from \"./SplitText\";\n\n<SplitText\n  text=\"Hello, world\"\n  delay={«delay»}\n  duration={«dur»}\n  splitType=\"chars\"\n/>"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "delay",
+            "label": "Delay between letters",
+            "unit": "ms",
+            "default": 50,
+            "min": 10,
+            "max": 200,
+            "step": 10,
+            "presets": [
+              [
+                "Fast",
+                25
+              ],
+              [
+                "Normal",
+                50
+              ],
+              [
+                "Slow",
+                100
+              ]
+            ]
+          },
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 0.6,
+            "min": 0.2,
+            "max": 2,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                0.4
+              ],
+              [
+                "Normal",
+                0.6
+              ],
+              [
+                "Slow",
+                1
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mp-shimmer",
@@ -411,9 +893,38 @@
         {
           "label": "React",
           "lang": "tsx",
-          "code": "import { TextShimmer } from \"@/components/motion-primitives/text-shimmer\";\n\n<TextShimmer duration={1.5}>Generating answer…</TextShimmer>"
+          "code": "import { TextShimmer } from \"@/components/motion-primitives/text-shimmer\";\n\n<TextShimmer duration={1.5}>Generating answer…</TextShimmer>",
+          "tpl": "import { TextShimmer } from \"@/components/motion-primitives/text-shimmer\";\n\n<TextShimmer duration={«dur»}>Generating answer…</TextShimmer>"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 1.5,
+            "min": 0.5,
+            "max": 4,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                1
+              ],
+              [
+                "Normal",
+                1.5
+              ],
+              [
+                "Slow",
+                2.5
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mo-spring",
@@ -437,7 +948,8 @@
         {
           "label": "React (Motion)",
           "lang": "tsx",
-          "code": "import { motion } from \"motion/react\";\n\n<motion.button\n  whileHover={{ scale: 1.05 }}\n  whileTap={{ scale: 0.92 }}\n  transition={{ type: \"spring\", stiffness: 400, damping: 15 }}\n>\n  Like\n</motion.button>"
+          "code": "import { motion } from \"motion/react\";\n\n<motion.button\n  whileHover={{ scale: 1.05 }}\n  whileTap={{ scale: 0.92 }}\n  transition={{ type: \"spring\", stiffness: 400, damping: 15 }}\n>\n  Like\n</motion.button>",
+          "tpl": "import { motion } from \"motion/react\";\n\n<motion.button\n  whileHover={{ scale: 1.05 }}\n  whileTap={{ scale: «press» }}\n  transition={{ type: \"spring\", stiffness: 400, damping: 15 }}\n>\n  Like\n</motion.button>"
         },
         {
           "label": "React Native",
@@ -445,14 +957,44 @@
           "deps": [
             "react-native-reanimated"
           ],
-          "code": "const scale = useSharedValue(1);\nconst style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));\n\n<Pressable\n  onPressIn={() => (scale.value = withSpring(0.92))}\n  onPressOut={() => (scale.value = withSpring(1))}\n>\n  <Animated.View style={[styles.button, style]}>\n    <Text>Like</Text>\n  </Animated.View>\n</Pressable>"
+          "code": "const scale = useSharedValue(1);\nconst style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));\n\n<Pressable\n  onPressIn={() => (scale.value = withSpring(0.92))}\n  onPressOut={() => (scale.value = withSpring(1))}\n>\n  <Animated.View style={[styles.button, style]}>\n    <Text>Like</Text>\n  </Animated.View>\n</Pressable>",
+          "tpl": "const scale = useSharedValue(1);\nconst style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));\n\n<Pressable\n  onPressIn={() => (scale.value = withSpring(«press»))}\n  onPressOut={() => (scale.value = withSpring(1))}\n>\n  <Animated.View style={[styles.button, style]}>\n    <Text>Like</Text>\n  </Animated.View>\n</Pressable>"
         },
         {
           "label": "SwiftUI",
           "lang": "swift",
-          "code": "@GestureState private var pressed = false\n\nText(\"Like\")\n  .scaleEffect(pressed ? 0.92 : 1)\n  .animation(.spring(response: 0.3, dampingFraction: 0.5), value: pressed)\n  .gesture(DragGesture(minimumDistance: 0).updating($pressed) { _, s, _ in s = true })"
+          "code": "@GestureState private var pressed = false\n\nText(\"Like\")\n  .scaleEffect(pressed ? 0.92 : 1)\n  .animation(.spring(response: 0.3, dampingFraction: 0.5), value: pressed)\n  .gesture(DragGesture(minimumDistance: 0).updating($pressed) { _, s, _ in s = true })",
+          "tpl": "@GestureState private var pressed = false\n\nText(\"Like\")\n  .scaleEffect(pressed ? «press» : 1)\n  .animation(.spring(response: 0.3, dampingFraction: 0.5), value: pressed)\n  .gesture(DragGesture(minimumDistance: 0).updating($pressed) { _, s, _ in s = true })"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "press",
+            "label": "Press scale",
+            "unit": "×",
+            "default": 0.92,
+            "min": 0.8,
+            "max": 0.98,
+            "step": 0.01,
+            "presets": [
+              [
+                "Deep",
+                0.85
+              ],
+              [
+                "Normal",
+                0.92
+              ],
+              [
+                "Light",
+                0.96
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "gs-stagger",
@@ -470,14 +1012,91 @@
       "lic": "Free (GSAP license)",
       "url": "https://gsap.com/resources/getting-started/Staggers",
       "sec": "Resources › Getting Started › Staggers",
-      "demo": "<div class=\"stag\"><i style=\"animation-delay:0s\"></i><i style=\"animation-delay:0.1s\"></i><i style=\"animation-delay:0.2s\"></i><i style=\"animation-delay:0.30000000000000004s\"></i><i style=\"animation-delay:0.4s\"></i></div>",
+      "demo": "<div class=\"stag\"><i style=\"--i:0\"></i><i style=\"--i:1\"></i><i style=\"--i:2\"></i><i style=\"--i:3\"></i><i style=\"--i:4\"></i></div>",
       "stacks": [
         {
           "label": "GSAP",
           "lang": "js",
-          "code": "import { gsap } from \"gsap\";\n\ngsap.from(\".card\", {\n  y: 40,\n  opacity: 0,\n  duration: 0.6,\n  ease: \"power3.out\",\n  stagger: 0.1,\n});"
+          "code": "import { gsap } from \"gsap\";\n\ngsap.from(\".card\", {\n  y: 40,\n  opacity: 0,\n  duration: 0.6,\n  ease: \"power3.out\",\n  stagger: 0.1,\n});",
+          "tpl": "import { gsap } from \"gsap\";\n\ngsap.from(\".card\", {\n  y: «dist»,\n  opacity: 0,\n  duration: «dur»,\n  ease: \"power3.out\",\n  stagger: «st»,\n});"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "st",
+            "label": "Stagger",
+            "unit": "s",
+            "default": 0.1,
+            "min": 0.02,
+            "max": 0.4,
+            "step": 0.02,
+            "presets": [
+              [
+                "Tight",
+                0.06
+              ],
+              [
+                "Normal",
+                0.1
+              ],
+              [
+                "Loose",
+                0.2
+              ]
+            ]
+          },
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 0.6,
+            "min": 0.2,
+            "max": 2,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                0.4
+              ],
+              [
+                "Normal",
+                0.6
+              ],
+              [
+                "Slow",
+                1
+              ]
+            ]
+          },
+          {
+            "type": "number",
+            "key": "dist",
+            "label": "Distance",
+            "unit": "px",
+            "default": 40,
+            "min": 8,
+            "max": 120,
+            "step": 8,
+            "presets": [
+              [
+                "Subtle",
+                24
+              ],
+              [
+                "Normal",
+                40
+              ],
+              [
+                "Far",
+                80
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "aj-grid",
@@ -495,14 +1114,43 @@
       "lic": "MIT",
       "url": "https://animejs.com/documentation/utilities/stagger",
       "sec": "Documentation › Utilities › stagger() › Grid",
-      "demo": "<div class=\"anime\"><i style=\"animation-delay:0s\"></i><i style=\"animation-delay:0.08s\"></i><i style=\"animation-delay:0.16s\"></i><i style=\"animation-delay:0.24s\"></i><i style=\"animation-delay:0.32s\"></i><i style=\"animation-delay:0.08s\"></i><i style=\"animation-delay:0.16s\"></i><i style=\"animation-delay:0.24s\"></i><i style=\"animation-delay:0.32s\"></i><i style=\"animation-delay:0.4s\"></i><i style=\"animation-delay:0.16s\"></i><i style=\"animation-delay:0.24s\"></i><i style=\"animation-delay:0.32s\"></i><i style=\"animation-delay:0.4s\"></i><i style=\"animation-delay:0.48s\"></i></div>",
+      "demo": "<div class=\"anime\"><i style=\"--i:0\"></i><i style=\"--i:1\"></i><i style=\"--i:2\"></i><i style=\"--i:3\"></i><i style=\"--i:4\"></i><i style=\"--i:1\"></i><i style=\"--i:2\"></i><i style=\"--i:3\"></i><i style=\"--i:4\"></i><i style=\"--i:5\"></i><i style=\"--i:2\"></i><i style=\"--i:3\"></i><i style=\"--i:4\"></i><i style=\"--i:5\"></i><i style=\"--i:6\"></i></div>",
       "stacks": [
         {
           "label": "Anime.js",
           "lang": "js",
-          "code": "import { animate, stagger } from \"animejs\";\n\nanimate(\".dot\", {\n  scale: [0, 1],\n  delay: stagger(80, { grid: [5, 3], from: \"first\" }),\n});"
+          "code": "import { animate, stagger } from \"animejs\";\n\nanimate(\".dot\", {\n  scale: [0, 1],\n  delay: stagger(80, { grid: [5, 3], from: \"first\" }),\n});",
+          "tpl": "import { animate, stagger } from \"animejs\";\n\nanimate(\".dot\", {\n  scale: [0, 1],\n  delay: stagger(«st», { grid: [5, 3], from: \"first\" }),\n});"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "st",
+            "label": "Stagger",
+            "unit": "ms",
+            "default": 80,
+            "min": 20,
+            "max": 200,
+            "step": 10,
+            "presets": [
+              [
+                "Tight",
+                40
+              ],
+              [
+                "Normal",
+                80
+              ],
+              [
+                "Loose",
+                140
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "aa-list",
@@ -525,9 +1173,38 @@
         {
           "label": "React",
           "lang": "tsx",
-          "code": "import { useAutoAnimate } from \"@formkit/auto-animate/react\";\n\nconst [parent] = useAutoAnimate();\n\n<ul ref={parent}>\n  {items.map((i) => <li key={i.id}>{i.label}</li>)}\n</ul>"
+          "code": "import { useAutoAnimate } from \"@formkit/auto-animate/react\";\n\nconst [parent] = useAutoAnimate();\n\n<ul ref={parent}>\n  {items.map((i) => <li key={i.id}>{i.label}</li>)}\n</ul>",
+          "tpl": "import { useAutoAnimate } from \"@formkit/auto-animate/react\";\n\nconst [parent] = useAutoAnimate({ duration: «dur» });\n\n<ul ref={parent}>\n  {items.map((i) => <li key={i.id}>{i.label}</li>)}\n</ul>"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "ms",
+            "default": 250,
+            "min": 100,
+            "max": 800,
+            "step": 50,
+            "presets": [
+              [
+                "Fast",
+                150
+              ],
+              [
+                "Normal",
+                250
+              ],
+              [
+                "Slow",
+                500
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "cl-dots",
@@ -548,9 +1225,44 @@
         {
           "label": "CSS",
           "lang": "css",
-          "code": ".loader { display: flex; gap: 8px; }\n.loader i {\n  width: 12px; height: 12px; border-radius: 50%;\n  background: currentColor;\n  animation: dots 1s infinite ease-in-out;\n}\n.loader i:nth-child(2) { animation-delay: .15s; }\n.loader i:nth-child(3) { animation-delay: .3s; }\n@keyframes dots { 50% { transform: translateY(-6px); opacity: 1; } }"
+          "code": ".loader { display: flex; gap: 8px; }\n.loader i {\n  width: 12px; height: 12px; border-radius: 50%;\n  background: currentColor;\n  animation: dots 1s infinite ease-in-out;\n}\n.loader i:nth-child(2) { animation-delay: .15s; }\n.loader i:nth-child(3) { animation-delay: .3s; }\n@keyframes dots { 50% { transform: translateY(-6px); opacity: 1; } }",
+          "tpl": ".loader { display: flex; gap: 8px; }\n.loader i {\n  width: 12px; height: 12px; border-radius: 50%;\n  background: «color»;\n  animation: dots «dur»s infinite ease-in-out;\n}\n.loader i:nth-child(2) { animation-delay: .15s; }\n.loader i:nth-child(3) { animation-delay: .3s; }\n@keyframes dots { 50% { transform: translateY(-6px); opacity: 1; } }"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "color",
+            "key": "color",
+            "label": "Color",
+            "default": "#7d49f8"
+          },
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 1,
+            "min": 0.4,
+            "max": 2.5,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                0.6
+              ],
+              [
+                "Normal",
+                1
+              ],
+              [
+                "Slow",
+                1.6
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ld-ring",
@@ -573,9 +1285,44 @@
         {
           "label": "Web Component",
           "lang": "js",
-          "code": "import { ring } from \"ldrs\";\nring.register();\n\n<l-ring size=\"40\" stroke=\"5\" speed=\"2\" color=\"coral\"></l-ring>"
+          "code": "import { ring } from \"ldrs\";\nring.register();\n\n<l-ring size=\"40\" stroke=\"5\" speed=\"2\" color=\"coral\"></l-ring>",
+          "tpl": "import { ring } from \"ldrs\";\nring.register();\n\n<l-ring size=\"40\" stroke=\"5\" speed=\"«dur»\" color=\"«color»\"></l-ring>"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "color",
+            "key": "color",
+            "label": "Color",
+            "default": "#1b6ddf"
+          },
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 2,
+            "min": 0.5,
+            "max": 5,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                1
+              ],
+              [
+                "Normal",
+                2
+              ],
+              [
+                "Slow",
+                3
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "uv-morph",
@@ -596,9 +1343,44 @@
         {
           "label": "CSS",
           "lang": "css",
-          "code": ".loader {\n  width: 38px; height: 38px;\n  background: #7d49f8;\n  animation: morph 1.8s ease-in-out infinite;\n}\n@keyframes morph {\n  0%, 100% { border-radius: 50%; }\n  50% { border-radius: 12px; transform: rotate(180deg); }\n}"
+          "code": ".loader {\n  width: 38px; height: 38px;\n  background: #7d49f8;\n  animation: morph 1.8s ease-in-out infinite;\n}\n@keyframes morph {\n  0%, 100% { border-radius: 50%; }\n  50% { border-radius: 12px; transform: rotate(180deg); }\n}",
+          "tpl": ".loader {\n  width: 38px; height: 38px;\n  background: «color»;\n  animation: morph «dur»s ease-in-out infinite;\n}\n@keyframes morph {\n  0%, 100% { border-radius: 50%; }\n  50% { border-radius: 12px; transform: rotate(180deg); }\n}"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "color",
+            "key": "color",
+            "label": "Color",
+            "default": "#7d49f8"
+          },
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 1.8,
+            "min": 0.6,
+            "max": 4,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                1.2
+              ],
+              [
+                "Normal",
+                1.8
+              ],
+              [
+                "Slow",
+                2.6
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "so-toast",
@@ -644,9 +1426,44 @@
         {
           "label": "CSS",
           "lang": "css",
-          "code": "/* Recreation: 12 bars rotated 30° with staggered delay */\n.spinner i {\n  position: absolute; width: 3px; height: 8px;\n  transform-origin: 1.5px 14px;\n  animation: fade 1.2s linear infinite;\n}\n@keyframes fade { from { opacity: 1 } to { opacity: .15 } }"
+          "code": "/* Recreation: 12 bars rotated 30° with staggered delay */\n.spinner i {\n  position: absolute; width: 3px; height: 8px;\n  transform-origin: 1.5px 14px;\n  animation: fade 1.2s linear infinite;\n}\n@keyframes fade { from { opacity: 1 } to { opacity: .15 } }",
+          "tpl": "/* Recreation: 12 bars rotated 30° with staggered delay */\n.spinner i {\n  position: absolute; width: 3px; height: 8px;\n  transform-origin: 1.5px 14px;\n  background: «color»;\n  animation: fade «dur»s linear infinite;\n}\n@keyframes fade { from { opacity: 1 } to { opacity: .15 } }"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "color",
+            "key": "color",
+            "label": "Color",
+            "default": "#6b717b"
+          },
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 1.2,
+            "min": 0.5,
+            "max": 3,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                0.8
+              ],
+              [
+                "Normal",
+                1.2
+              ],
+              [
+                "Slow",
+                1.8
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "lf-check",
@@ -740,9 +1557,38 @@
         {
           "label": "React Native",
           "lang": "tsx",
-          "code": "import Animated, { useSharedValue, useAnimatedStyle, withSpring } from \"react-native-reanimated\";\n\nconst x = useSharedValue(0);\nconst style = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));\n\nx.value = withSpring(120, { damping: 10 });\n\n<Animated.View style={[styles.box, style]} />"
+          "code": "import Animated, { useSharedValue, useAnimatedStyle, withSpring } from \"react-native-reanimated\";\n\nconst x = useSharedValue(0);\nconst style = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));\n\nx.value = withSpring(120, { damping: 10 });\n\n<Animated.View style={[styles.box, style]} />",
+          "tpl": "import Animated, { useSharedValue, useAnimatedStyle, withSpring } from \"react-native-reanimated\";\n\nconst x = useSharedValue(0);\nconst style = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));\n\nx.value = withSpring(«dist», { damping: 10 });\n\n<Animated.View style={[styles.box, style]} />"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dist",
+            "label": "Distance",
+            "unit": "px",
+            "default": 120,
+            "min": 40,
+            "max": 200,
+            "step": 10,
+            "presets": [
+              [
+                "Short",
+                60
+              ],
+              [
+                "Normal",
+                120
+              ],
+              [
+                "Long",
+                180
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mt-skel",
@@ -796,19 +1642,50 @@
           "deps": [
             "flutter_animate"
           ],
-          "code": "// flutter pub add flutter_animate\nText(\"Hello\")\n  .animate()\n  .fadeIn(duration: 500.ms)\n  .slideY(begin: 0.2, curve: Curves.easeOut);"
+          "code": "// flutter pub add flutter_animate\nText(\"Hello\")\n  .animate()\n  .fadeIn(duration: 500.ms)\n  .slideY(begin: 0.2, curve: Curves.easeOut);",
+          "tpl": "// flutter pub add flutter_animate\nText(\"Hello\")\n  .animate()\n  .fadeIn(duration: «dur*1000».ms)\n  .slideY(begin: 0.2, curve: Curves.easeOut);"
         },
         {
           "label": "SwiftUI",
           "lang": "swift",
-          "code": "@State private var shown = false\n\nText(\"Hello\")\n  .opacity(shown ? 1 : 0)\n  .offset(y: shown ? 0 : 16)\n  .animation(.easeOut(duration: 0.5), value: shown)\n  .onAppear { shown = true }"
+          "code": "@State private var shown = false\n\nText(\"Hello\")\n  .opacity(shown ? 1 : 0)\n  .offset(y: shown ? 0 : 16)\n  .animation(.easeOut(duration: 0.5), value: shown)\n  .onAppear { shown = true }",
+          "tpl": "@State private var shown = false\n\nText(\"Hello\")\n  .opacity(shown ? 1 : 0)\n  .offset(y: shown ? 0 : 16)\n  .animation(.easeOut(duration: «dur»), value: shown)\n  .onAppear { shown = true }"
         },
         {
           "label": "Compose",
           "lang": "kotlin",
-          "code": "var visible by remember { mutableStateOf(false) }\nLaunchedEffect(Unit) { visible = true }\n\nAnimatedVisibility(\n  visible = visible,\n  enter = fadeIn(tween(500)) + slideInVertically(tween(500)) { it / 4 }\n) {\n  Text(\"Hello\")\n}"
+          "code": "var visible by remember { mutableStateOf(false) }\nLaunchedEffect(Unit) { visible = true }\n\nAnimatedVisibility(\n  visible = visible,\n  enter = fadeIn(tween(500)) + slideInVertically(tween(500)) { it / 4 }\n) {\n  Text(\"Hello\")\n}",
+          "tpl": "var visible by remember { mutableStateOf(false) }\nLaunchedEffect(Unit) { visible = true }\n\nAnimatedVisibility(\n  visible = visible,\n  enter = fadeIn(tween(«dur*1000»)) + slideInVertically(tween(«dur*1000»)) { it / 4 }\n) {\n  Text(\"Hello\")\n}"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 0.5,
+            "min": 0.2,
+            "max": 2,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                0.3
+              ],
+              [
+                "Normal",
+                0.5
+              ],
+              [
+                "Slow",
+                1
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "sw-bounce",
@@ -854,9 +1731,38 @@
         {
           "label": "Compose",
           "lang": "kotlin",
-          "code": "AnimatedVisibility(\n  visible = expanded,\n  enter = expandVertically() + fadeIn(),\n  exit = shrinkVertically() + fadeOut()\n) {\n  Text(\"Details content\")\n}"
+          "code": "AnimatedVisibility(\n  visible = expanded,\n  enter = expandVertically() + fadeIn(),\n  exit = shrinkVertically() + fadeOut()\n) {\n  Text(\"Details content\")\n}",
+          "tpl": "AnimatedVisibility(\n  visible = expanded,\n  enter = expandVertically(tween(«dur»)) + fadeIn(),\n  exit = shrinkVertically(tween(«dur»)) + fadeOut()\n) {\n  Text(\"Details content\")\n}"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "ms",
+            "default": 300,
+            "min": 100,
+            "max": 1000,
+            "step": 50,
+            "presets": [
+              [
+                "Fast",
+                200
+              ],
+              [
+                "Normal",
+                300
+              ],
+              [
+                "Slow",
+                600
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mx-submit",
@@ -878,9 +1784,20 @@
         {
           "label": "CSS",
           "lang": "html + css + js",
-          "code": "<button class=\"send\" type=\"submit\">\n  <span class=\"label\">Send</span>\n  <span class=\"spinner\" aria-hidden=\"true\"></span>\n  <svg class=\"check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 13l4 4L19 7\"/></svg>\n</button>\n\n.send {\n  display: grid; place-items: center;\n  width: 140px; height: 44px; border: 0; border-radius: 999px;\n  background: #7d49f8; color: #fff; font-weight: 600;\n  transition: width .35s cubic-bezier(.4,0,.2,1), background-color .25s;\n}\n.send > * { grid-area: 1 / 1; transition: opacity .2s, transform .35s cubic-bezier(.3,1.6,.5,1); }\n.send .spinner {\n  width: 20px; height: 20px; border-radius: 50%; opacity: 0;\n  border: 2px solid rgb(255 255 255 / .4); border-top-color: #fff;\n  animation: spin .8s linear infinite;\n}\n.send .check { width: 20px; fill: none; stroke: #fff; stroke-width: 3; opacity: 0; transform: scale(.3); }\n.send.is-loading, .send.is-done { width: 44px; }\n.send.is-loading .label, .send.is-done .label { opacity: 0; }\n.send.is-loading .spinner { opacity: 1; }\n.send.is-done { background: #1f9d55; }\n.send.is-done .check { opacity: 1; transform: none; }\n@keyframes spin { to { transform: rotate(360deg); } }\n@media (prefers-reduced-motion: reduce) { .send, .send > * { transition: none; } }\n\n// JS\nbtn.classList.add(\"is-loading\");\nawait sendForm();\nbtn.classList.replace(\"is-loading\", \"is-done\");"
+          "code": "<button class=\"send\" type=\"submit\">\n  <span class=\"label\">Send</span>\n  <span class=\"spinner\" aria-hidden=\"true\"></span>\n  <svg class=\"check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 13l4 4L19 7\"/></svg>\n</button>\n\n.send {\n  display: grid; place-items: center;\n  width: 140px; height: 44px; border: 0; border-radius: 999px;\n  background: #7d49f8; color: #fff; font-weight: 600;\n  transition: width .35s cubic-bezier(.4,0,.2,1), background-color .25s;\n}\n.send > * { grid-area: 1 / 1; transition: opacity .2s, transform .35s cubic-bezier(.3,1.6,.5,1); }\n.send .spinner {\n  width: 20px; height: 20px; border-radius: 50%; opacity: 0;\n  border: 2px solid rgb(255 255 255 / .4); border-top-color: #fff;\n  animation: spin .8s linear infinite;\n}\n.send .check { width: 20px; fill: none; stroke: #fff; stroke-width: 3; opacity: 0; transform: scale(.3); }\n.send.is-loading, .send.is-done { width: 44px; }\n.send.is-loading .label, .send.is-done .label { opacity: 0; }\n.send.is-loading .spinner { opacity: 1; }\n.send.is-done { background: #1f9d55; }\n.send.is-done .check { opacity: 1; transform: none; }\n@keyframes spin { to { transform: rotate(360deg); } }\n@media (prefers-reduced-motion: reduce) { .send, .send > * { transition: none; } }\n\n// JS\nbtn.classList.add(\"is-loading\");\nawait sendForm();\nbtn.classList.replace(\"is-loading\", \"is-done\");",
+          "tpl": "<button class=\"send\" type=\"submit\">\n  <span class=\"label\">Send</span>\n  <span class=\"spinner\" aria-hidden=\"true\"></span>\n  <svg class=\"check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 13l4 4L19 7\"/></svg>\n</button>\n\n.send {\n  display: grid; place-items: center;\n  width: 140px; height: 44px; border: 0; border-radius: 999px;\n  background: «color»; color: #fff; font-weight: 600;\n  transition: width .35s cubic-bezier(.4,0,.2,1), background-color .25s;\n}\n.send > * { grid-area: 1 / 1; transition: opacity .2s, transform .35s cubic-bezier(.3,1.6,.5,1); }\n.send .spinner {\n  width: 20px; height: 20px; border-radius: 50%; opacity: 0;\n  border: 2px solid rgb(255 255 255 / .4); border-top-color: #fff;\n  animation: spin .8s linear infinite;\n}\n.send .check { width: 20px; fill: none; stroke: #fff; stroke-width: 3; opacity: 0; transform: scale(.3); }\n.send.is-loading, .send.is-done { width: 44px; }\n.send.is-loading .label, .send.is-done .label { opacity: 0; }\n.send.is-loading .spinner { opacity: 1; }\n.send.is-done { background: #1f9d55; }\n.send.is-done .check { opacity: 1; transform: none; }\n@keyframes spin { to { transform: rotate(360deg); } }\n@media (prefers-reduced-motion: reduce) { .send, .send > * { transition: none; } }\n\n// JS\nbtn.classList.add(\"is-loading\");\nawait sendForm();\nbtn.classList.replace(\"is-loading\", \"is-done\");"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "color",
+            "key": "color",
+            "label": "Button color",
+            "default": "#7d49f8"
+          }
+        ]
+      }
     },
     {
       "id": "mx-tabs",
@@ -902,9 +1819,62 @@
         {
           "label": "CSS",
           "lang": "html + css + js",
-          "code": "<div class=\"tabs\" role=\"tablist\" style=\"--i: 0\">\n  <button role=\"tab\" aria-selected=\"true\">Day</button>\n  <button role=\"tab\" aria-selected=\"false\">Week</button>\n  <button role=\"tab\" aria-selected=\"false\">Month</button>\n  <span class=\"indicator\" aria-hidden=\"true\"></span>\n</div>\n\n.tabs {\n  position: relative; display: grid; grid-template-columns: repeat(3, 1fr);\n  padding: 4px; border-radius: 999px; background: #f1eff8;\n}\n.tabs button { position: relative; z-index: 1; border: 0; background: none; padding: 8px 16px; font-weight: 600; }\n.tabs .indicator {\n  position: absolute; top: 4px; bottom: 4px; left: 4px;\n  width: calc((100% - 8px) / 3); border-radius: 999px; background: #fff;\n  box-shadow: 0 1px 3px rgb(0 0 0 / .15);\n  transform: translateX(calc(var(--i) * 100%));\n  transition: transform .45s cubic-bezier(.3,1.35,.5,1);\n}\n@media (prefers-reduced-motion: reduce) { .tabs .indicator { transition: none; } }\n\n// JS: move the indicator\ntabs.style.setProperty(\"--i\", index);"
+          "code": "<div class=\"tabs\" role=\"tablist\" style=\"--i: 0\">\n  <button role=\"tab\" aria-selected=\"true\">Day</button>\n  <button role=\"tab\" aria-selected=\"false\">Week</button>\n  <button role=\"tab\" aria-selected=\"false\">Month</button>\n  <span class=\"indicator\" aria-hidden=\"true\"></span>\n</div>\n\n.tabs {\n  position: relative; display: grid; grid-template-columns: repeat(3, 1fr);\n  padding: 4px; border-radius: 999px; background: #f1eff8;\n}\n.tabs button { position: relative; z-index: 1; border: 0; background: none; padding: 8px 16px; font-weight: 600; }\n.tabs .indicator {\n  position: absolute; top: 4px; bottom: 4px; left: 4px;\n  width: calc((100% - 8px) / 3); border-radius: 999px; background: #fff;\n  box-shadow: 0 1px 3px rgb(0 0 0 / .15);\n  transform: translateX(calc(var(--i) * 100%));\n  transition: transform .45s cubic-bezier(.3,1.35,.5,1);\n}\n@media (prefers-reduced-motion: reduce) { .tabs .indicator { transition: none; } }\n\n// JS: move the indicator\ntabs.style.setProperty(\"--i\", index);",
+          "tpl": "<div class=\"tabs\" role=\"tablist\" style=\"--i: 0\">\n  <button role=\"tab\" aria-selected=\"true\">Day</button>\n  <button role=\"tab\" aria-selected=\"false\">Week</button>\n  <button role=\"tab\" aria-selected=\"false\">Month</button>\n  <span class=\"indicator\" aria-hidden=\"true\"></span>\n</div>\n\n.tabs {\n  position: relative; display: grid; grid-template-columns: repeat(3, 1fr);\n  padding: 4px; border-radius: 999px; background: #f1eff8;\n}\n.tabs button { position: relative; z-index: 1; border: 0; background: none; padding: 8px 16px; font-weight: 600; }\n.tabs .indicator {\n  position: absolute; top: 4px; bottom: 4px; left: 4px;\n  width: calc((100% - 8px) / 3); border-radius: 999px; background: #fff;\n  box-shadow: 0 1px 3px rgb(0 0 0 / .15);\n  transform: translateX(calc(var(--i) * 100%));\n  transition: transform «dur»s «ease»;\n}\n@media (prefers-reduced-motion: reduce) { .tabs .indicator { transition: none; } }\n\n// JS: move the indicator\ntabs.style.setProperty(\"--i\", index);"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Duration",
+            "unit": "s",
+            "default": 0.45,
+            "min": 0.2,
+            "max": 1.2,
+            "step": 0.05,
+            "presets": [
+              [
+                "Fast",
+                0.3
+              ],
+              [
+                "Normal",
+                0.45
+              ],
+              [
+                "Slow",
+                0.7
+              ]
+            ]
+          },
+          {
+            "type": "choice",
+            "key": "ease",
+            "label": "Easing",
+            "default": "cubic-bezier(.3,1.35,.5,1)",
+            "options": [
+              [
+                "Springy",
+                "cubic-bezier(.3,1.35,.5,1)"
+              ],
+              [
+                "Ease out",
+                "cubic-bezier(0,0,.2,1)"
+              ],
+              [
+                "Ease in-out",
+                "cubic-bezier(.4,0,.2,1)"
+              ],
+              [
+                "Linear",
+                "linear"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mx-switch",
@@ -926,9 +1896,20 @@
         {
           "label": "CSS",
           "lang": "html + css",
-          "code": "<label class=\"squish\">\n  <input type=\"checkbox\" role=\"switch\" aria-label=\"Notifications\">\n  <span class=\"thumb\"></span>\n</label>\n\n.squish {\n  position: relative; display: inline-block; width: 52px; height: 30px;\n  border-radius: 999px; background: #c9c6d6; transition: background-color .3s; cursor: pointer;\n}\n.squish input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }\n.squish .thumb {\n  position: absolute; top: 4px; left: 4px; width: 22px; height: 22px;\n  border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .25);\n  transition: left .35s cubic-bezier(.3,1.4,.5,1), width .2s;\n}\n.squish:has(input:checked) { background: #7d49f8; }\n.squish input:checked + .thumb { left: 26px; }\n/* the thumb stretches while you press */\n.squish input:active + .thumb { width: 28px; }\n.squish input:checked:active + .thumb { left: 20px; }\n.squish:has(input:focus-visible) { outline: 2px solid #7d49f8; outline-offset: 2px; }"
+          "code": "<label class=\"squish\">\n  <input type=\"checkbox\" role=\"switch\" aria-label=\"Notifications\">\n  <span class=\"thumb\"></span>\n</label>\n\n.squish {\n  position: relative; display: inline-block; width: 52px; height: 30px;\n  border-radius: 999px; background: #c9c6d6; transition: background-color .3s; cursor: pointer;\n}\n.squish input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }\n.squish .thumb {\n  position: absolute; top: 4px; left: 4px; width: 22px; height: 22px;\n  border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .25);\n  transition: left .35s cubic-bezier(.3,1.4,.5,1), width .2s;\n}\n.squish:has(input:checked) { background: #7d49f8; }\n.squish input:checked + .thumb { left: 26px; }\n/* the thumb stretches while you press */\n.squish input:active + .thumb { width: 28px; }\n.squish input:checked:active + .thumb { left: 20px; }\n.squish:has(input:focus-visible) { outline: 2px solid #7d49f8; outline-offset: 2px; }",
+          "tpl": "<label class=\"squish\">\n  <input type=\"checkbox\" role=\"switch\" aria-label=\"Notifications\">\n  <span class=\"thumb\"></span>\n</label>\n\n.squish {\n  position: relative; display: inline-block; width: 52px; height: 30px;\n  border-radius: 999px; background: #c9c6d6; transition: background-color .3s; cursor: pointer;\n}\n.squish input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }\n.squish .thumb {\n  position: absolute; top: 4px; left: 4px; width: 22px; height: 22px;\n  border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .25);\n  transition: left .35s cubic-bezier(.3,1.4,.5,1), width .2s;\n}\n.squish:has(input:checked) { background: «color»; }\n.squish input:checked + .thumb { left: 26px; }\n/* the thumb stretches while you press */\n.squish input:active + .thumb { width: 28px; }\n.squish input:checked:active + .thumb { left: 20px; }\n.squish:has(input:focus-visible) { outline: 2px solid «color»; outline-offset: 2px; }"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "color",
+            "key": "color",
+            "label": "On color",
+            "default": "#7d49f8"
+          }
+        ]
+      }
     },
     {
       "id": "mx-copy",
@@ -950,9 +1931,20 @@
         {
           "label": "CSS",
           "lang": "html + css + js",
-          "code": "<button class=\"copy\" aria-label=\"Copy\">\n  <svg class=\"i-copy\" viewBox=\"0 0 24 24\">…copy icon…</svg>\n  <svg class=\"i-check\" viewBox=\"0 0 24 24\"><path d=\"M5 13l4 4L19 7\"/></svg>\n</button>\n\n.copy { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; }\n.copy svg {\n  grid-area: 1 / 1; width: 20px; fill: none; stroke: currentColor; stroke-width: 2;\n  transition: opacity .2s, transform .35s cubic-bezier(.3,1.6,.5,1);\n}\n.copy .i-check { color: #1f9d55; opacity: 0; transform: scale(.3) rotate(-45deg); }\n.copy.is-copied .i-copy { opacity: 0; transform: scale(.3) rotate(45deg); }\n.copy.is-copied .i-check { opacity: 1; transform: none; }\n\n// JS\nbtn.addEventListener(\"click\", async () => {\n  await navigator.clipboard.writeText(text);\n  btn.classList.add(\"is-copied\");\n  btn.setAttribute(\"aria-label\", \"Copied\");\n  setTimeout(() => btn.classList.remove(\"is-copied\"), 1500);\n});"
+          "code": "<button class=\"copy\" aria-label=\"Copy\">\n  <svg class=\"i-copy\" viewBox=\"0 0 24 24\">…copy icon…</svg>\n  <svg class=\"i-check\" viewBox=\"0 0 24 24\"><path d=\"M5 13l4 4L19 7\"/></svg>\n</button>\n\n.copy { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; }\n.copy svg {\n  grid-area: 1 / 1; width: 20px; fill: none; stroke: currentColor; stroke-width: 2;\n  transition: opacity .2s, transform .35s cubic-bezier(.3,1.6,.5,1);\n}\n.copy .i-check { color: #1f9d55; opacity: 0; transform: scale(.3) rotate(-45deg); }\n.copy.is-copied .i-copy { opacity: 0; transform: scale(.3) rotate(45deg); }\n.copy.is-copied .i-check { opacity: 1; transform: none; }\n\n// JS\nbtn.addEventListener(\"click\", async () => {\n  await navigator.clipboard.writeText(text);\n  btn.classList.add(\"is-copied\");\n  btn.setAttribute(\"aria-label\", \"Copied\");\n  setTimeout(() => btn.classList.remove(\"is-copied\"), 1500);\n});",
+          "tpl": "<button class=\"copy\" aria-label=\"Copy\">\n  <svg class=\"i-copy\" viewBox=\"0 0 24 24\">…copy icon…</svg>\n  <svg class=\"i-check\" viewBox=\"0 0 24 24\"><path d=\"M5 13l4 4L19 7\"/></svg>\n</button>\n\n.copy { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; }\n.copy svg {\n  grid-area: 1 / 1; width: 20px; fill: none; stroke: currentColor; stroke-width: 2;\n  transition: opacity .2s, transform .35s cubic-bezier(.3,1.6,.5,1);\n}\n.copy .i-check { color: «color»; opacity: 0; transform: scale(.3) rotate(-45deg); }\n.copy.is-copied .i-copy { opacity: 0; transform: scale(.3) rotate(45deg); }\n.copy.is-copied .i-check { opacity: 1; transform: none; }\n\n// JS\nbtn.addEventListener(\"click\", async () => {\n  await navigator.clipboard.writeText(text);\n  btn.classList.add(\"is-copied\");\n  btn.setAttribute(\"aria-label\", \"Copied\");\n  setTimeout(() => btn.classList.remove(\"is-copied\"), 1500);\n});"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "color",
+            "key": "color",
+            "label": "Check color",
+            "default": "#1f9d55"
+          }
+        ]
+      }
     },
     {
       "id": "mx-typing",
@@ -974,9 +1966,38 @@
         {
           "label": "CSS",
           "lang": "html + css + js",
-          "code": "<div class=\"bubble is-typing\" aria-live=\"polite\">\n  <span class=\"dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n  <p>See you at 6!</p>\n</div>\n\n.bubble {\n  display: grid; width: fit-content; padding: 10px 14px;\n  border-radius: 18px 18px 18px 4px; background: #f1eff8;\n}\n.bubble > * { grid-area: 1 / 1; align-self: center; }\n.bubble .dots { display: flex; gap: 4px; transition: opacity .2s; }\n.bubble .dots i { width: 6px; height: 6px; border-radius: 50%; background: #8b8796; animation: typing 1.2s infinite; }\n.bubble .dots i:nth-child(2) { animation-delay: .15s; }\n.bubble .dots i:nth-child(3) { animation-delay: .3s; }\n.bubble p {\n  margin: 0; white-space: nowrap; overflow: hidden;\n  max-width: 260px; transition: max-width .45s cubic-bezier(.3,1.1,.5,1), opacity .25s .15s;\n}\n.bubble.is-typing p { max-width: 0; opacity: 0; }\n.bubble:not(.is-typing) .dots { opacity: 0; }\n@keyframes typing { 30% { transform: translateY(-4px); opacity: 1; } 0%, 60%, 100% { opacity: .4; } }\n\n// JS: when the message arrives\nbubble.classList.remove(\"is-typing\");"
+          "code": "<div class=\"bubble is-typing\" aria-live=\"polite\">\n  <span class=\"dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n  <p>See you at 6!</p>\n</div>\n\n.bubble {\n  display: grid; width: fit-content; padding: 10px 14px;\n  border-radius: 18px 18px 18px 4px; background: #f1eff8;\n}\n.bubble > * { grid-area: 1 / 1; align-self: center; }\n.bubble .dots { display: flex; gap: 4px; transition: opacity .2s; }\n.bubble .dots i { width: 6px; height: 6px; border-radius: 50%; background: #8b8796; animation: typing 1.2s infinite; }\n.bubble .dots i:nth-child(2) { animation-delay: .15s; }\n.bubble .dots i:nth-child(3) { animation-delay: .3s; }\n.bubble p {\n  margin: 0; white-space: nowrap; overflow: hidden;\n  max-width: 260px; transition: max-width .45s cubic-bezier(.3,1.1,.5,1), opacity .25s .15s;\n}\n.bubble.is-typing p { max-width: 0; opacity: 0; }\n.bubble:not(.is-typing) .dots { opacity: 0; }\n@keyframes typing { 30% { transform: translateY(-4px); opacity: 1; } 0%, 60%, 100% { opacity: .4; } }\n\n// JS: when the message arrives\nbubble.classList.remove(\"is-typing\");",
+          "tpl": "<div class=\"bubble is-typing\" aria-live=\"polite\">\n  <span class=\"dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n  <p>See you at 6!</p>\n</div>\n\n.bubble {\n  display: grid; width: fit-content; padding: 10px 14px;\n  border-radius: 18px 18px 18px 4px; background: #f1eff8;\n}\n.bubble > * { grid-area: 1 / 1; align-self: center; }\n.bubble .dots { display: flex; gap: 4px; transition: opacity .2s; }\n.bubble .dots i { width: 6px; height: 6px; border-radius: 50%; background: #8b8796; animation: typing «dur»s infinite; }\n.bubble .dots i:nth-child(2) { animation-delay: .15s; }\n.bubble .dots i:nth-child(3) { animation-delay: .3s; }\n.bubble p {\n  margin: 0; white-space: nowrap; overflow: hidden;\n  max-width: 260px; transition: max-width .45s cubic-bezier(.3,1.1,.5,1), opacity .25s .15s;\n}\n.bubble.is-typing p { max-width: 0; opacity: 0; }\n.bubble:not(.is-typing) .dots { opacity: 0; }\n@keyframes typing { 30% { transform: translateY(-4px); opacity: 1; } 0%, 60%, 100% { opacity: .4; } }\n\n// JS: when the message arrives\nbubble.classList.remove(\"is-typing\");"
         }
-      ]
+      ],
+      "custom": {
+        "params": [
+          {
+            "type": "number",
+            "key": "dur",
+            "label": "Dot speed",
+            "unit": "s",
+            "default": 1.2,
+            "min": 0.6,
+            "max": 2.4,
+            "step": 0.1,
+            "presets": [
+              [
+                "Fast",
+                0.8
+              ],
+              [
+                "Normal",
+                1.2
+              ],
+              [
+                "Slow",
+                1.8
+              ]
+            ]
+          }
+        ]
+      }
     }
   ],
   "sources": [
