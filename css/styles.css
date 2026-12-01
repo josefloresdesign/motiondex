@@ -621,3 +621,7 @@ body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!impo
 .cv .o-bubble .d i{animation-duration:calc(var(--dur)*1s)}
 .fixnote{margin-top:-12px}
 .ctabs button.live::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--color-action-primary-default);margin-left:6px;vertical-align:2px}
+
+#d-share{margin-left:auto;display:grid;place-items:center;color:var(--color-text-secondary)}
+#d-share:hover{color:var(--color-text-primary)}
+#d-close{margin-left:8px}

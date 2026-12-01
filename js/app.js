@@ -125,7 +125,12 @@ function boot(DATA){
   /* ===== Drawer ===== */
   let cur=null,curStack=0,lastFocus=null;
   function lock(on){document.documentElement.classList.toggle('lock',on)}
+  let hashBeforeDrawer=null;
+  function setHash(h){try{history.replaceState(null,'',h)}catch(e){}}
+  function shareUrl(a){return location.origin+location.pathname+'#a-'+a.id}
   function openDrawer(a,from){
+    if(!location.hash.startsWith('#a-'))hashBeforeDrawer=location.hash||'#catalog';
+    setHash('#a-'+a.id);
     cur=a;curStack=techIndex(a);lastFocus=from;
     $('#d-title').textContent=a.name;$('#d-sub').textContent=a.src+' · '+a.stacks.length+(a.stacks.length>1?' stacks':' stack');
     $('#d-pv').innerHTML=a.demo+(a.approx?'<span class="approx">approximate preview</span>':'');
@@ -140,9 +145,14 @@ function boot(DATA){
     $('#scrim').hidden=false;$('#drawer').hidden=false;$('.dscroll').scrollTop=0;lock(true);$('#d-close').focus();
   }
   function showCode(){const s=cur.stacks[curStack];const dp=stackDeps(cur,curStack);$('#d-deps').textContent=(dp.length?dp.join(', '):'None')+' ('+s.label+' version)';$('#d-lang').textContent=s.lang;$('#d-code').textContent=s.code;$('#d-fixnote').hidden=!(custVals&&s.fixed);$('#d-copy').textContent='Copy '+s.label.replace(/ \(.+\)/,'')+' code'}
-  function closeAll(){if(typeof closeLaw==='function')closeLaw();if(!$('#drawer').hidden){$('#drawer').hidden=true;lastFocus&&lastFocus.focus()}if(!$('#sheet').hidden){$('#sheet').hidden=true;$('#openSheet').focus()}$('#scrim').hidden=true;lock(false)}
+  function closeAll(){if(typeof closeLaw==='function')closeLaw();if(!$('#drawer').hidden){$('#drawer').hidden=true;lastFocus&&lastFocus.focus();if(location.hash.startsWith('#a-'))setHash(hashBeforeDrawer||'#catalog')}if(!$('#sheet').hidden){$('#sheet').hidden=true;$('#openSheet').focus()}$('#scrim').hidden=true;lock(false)}
   $('#d-close').onclick=closeAll;$('#scrim').onclick=closeAll;
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+  $('#d-share').onclick=()=>{
+    const url=shareUrl(cur);
+    if(navigator.share&&matchMedia('(hover:none)').matches){navigator.share({title:cur.name+' · Motiondex',text:cur.name+' ('+cur.src+'), ready to copy for your stack',url}).catch(()=>{})}
+    else copy(url,'Link copied',null);
+  };
   $('#d-replay').onclick=()=>{const p=$('#d-pv');const h=p.innerHTML;p.innerHTML='';void p.offsetWidth;p.innerHTML=h};
   function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,2200)}
   function copy(text,okMsg,fallbackEl){
@@ -177,9 +187,11 @@ function boot(DATA){
     else if(h==='originals'){state.cat='Originals';nav='originals';scrollTo='cats';update()}
     else if(h.startsWith('cat-')){const c=CATS.find(x=>'cat-'+slug(x)===h);if(c){state.cat=c;update();scrollTo='cats'}}
     else if(h==='catalog'&&state.cat){state.cat=null;update()}
+    const deep=h.startsWith('a-')?A.find(x=>'a-'+x.id===h):null;
     if(view==='catalog'&&nav==='catalog'&&state.cat==='Originals')nav='originals';
     ['catalog','psychology','sources','terms'].forEach(v=>$('#view-'+v).hidden=v!==view);
     document.querySelectorAll('.mainnav a').forEach(a=>{if(a.dataset.route===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    if(deep){if($('#drawer').hidden||cur!==deep){closeAll();hashBeforeDrawer='#catalog';openDrawer(deep,null)}return}
     closeAll();
     if(LEGAL[h]&&h!=='terms')requestAnimationFrame(()=>document.getElementById(LEGAL[h]).scrollIntoView());
     else if(scrollTo)requestAnimationFrame(()=>document.getElementById(scrollTo).scrollIntoView());
