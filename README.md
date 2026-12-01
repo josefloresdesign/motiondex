@@ -1,11 +1,11 @@
 # Motiondex
 
-Every free web and app animation in one place. Watch it move, copy the code, ship it.
+Every web and app animation worth using, in one place. Watch it move, copy the code, ship it.
 
 **Live site:** https://josefloresdesign.github.io/motiondex/
 
 - **Catalog:** animations from Tailwind CSS, Animate.css, Magic UI, Motion, GSAP, LottieFiles, Rive, Reanimated, flutter_animate, SwiftUI, Jetpack Compose and more, with code for several stacks.
-- **Originals (Beta):** animations made for Motiondex, free under MIT.
+- **Originals (Beta):** animations made for Motiondex.
 - **Psychology:** research and UX laws that explain why good motion works.
 
 Built with [Space DS](https://github.com/josefloresdesign/space-ds). Plain HTML, CSS and JavaScript. No build step.

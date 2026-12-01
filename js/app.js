@@ -131,7 +131,7 @@ function boot(DATA){
     $('#d-pv').innerHTML=a.demo+(a.approx?'<span class="approx">approximate preview</span>':'');
     $('#d-link').hidden=!a.url;if(a.url)$('#d-link').href=a.url;
     const f=$('#d-facts');f.innerHTML='';
-    [[a.url?'Taken from':'Made by',a.url?a.sec:'Motiondex Originals (Beta). Free to use under MIT.'],['Behavior',a.beh],['Dependencies',''],['License',a.lic],['Platform',a.plat.join(' + ')]].forEach(([k,v])=>{const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;if(k==='Dependencies')dd.id='d-deps';f.append(dt,dd)});
+    [[a.url?'Taken from':'Made by',a.url?a.sec:'Motiondex Originals (Beta)'],['Behavior',a.beh],['Dependencies',''],['License',a.lic],['Platform',a.plat.join(' + ')]].forEach(([k,v])=>{const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;if(k==='Dependencies')dd.id='d-deps';f.append(dt,dd)});
     const t=$('#d-tabs');t.innerHTML='';
     a.stacks.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=s.label;b.setAttribute('aria-selected',i===curStack);b.onclick=()=>{curStack=i;t.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-selected',j===i));showCode()};t.appendChild(b)});
     showCode();
@@ -187,7 +187,7 @@ function boot(DATA){
   }
   window.addEventListener('hashchange',route);
   $('#toTop').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-  $('#heroMeta').innerHTML='<span>'+A.length+' animations</span><span>'+new Set(A.filter(a=>!a.beta).map(a=>a.src)).size+' libraries</span><span>Always free</span>';
+  $('#heroMeta').innerHTML='<span>'+A.length+' animations</span><span>'+new Set(A.filter(a=>!a.beta).map(a=>a.src)).size+' libraries</span><span>Web, iOS and Android</span>';
   /* ===== Psychology ===== */
   const IL={
    ribs:'<div class="il-bar"><i></i></div>',
