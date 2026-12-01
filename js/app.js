@@ -240,7 +240,6 @@ function boot(DATA){
   CUSTOM['tw-ping'].params=[
     {type:'color',key:'color',label:'Color'},
     {type:'number',key:'dur',label:'Duration',unit:'s',min:0.2,max:5,step:0.1,presets:[['Fast',0.5],['Normal',1],['Slow',2]]},
-    {type:'number',key:'scale',label:'Ping size',unit:'×',min:1.2,max:4,step:0.1,presets:[['Small',1.5],['Medium',2],['Large',3]]},
     {type:'choice',key:'ease',label:'Easing',options:EASINGS},
   ];
   function easeToMotion(e){if(e==='linear')return'"linear"';const m=e.match(/cubic-bezier\(([^)]+)\)/);return m?'['+m[1].split(',').map(x=>x.trim()).join(', ')+']':'"easeOut"'}
@@ -284,17 +283,29 @@ function boot(DATA){
       return ()=>el.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===get()));
     }},
   };
+  /* Slim preview bar: shown on small screens when the big preview has scrolled out of view */
+  let pvIO=null;
+  const splitMQ=matchMedia('(min-width:64rem)');
+  function syncMini(){const m=$('#d-mini');if(!m.hidden)m.innerHTML=$('#d-pv').innerHTML}
+  function setMini(show){const m=$('#d-mini');show=show&&$('#drawer').classList.contains('has-custom')&&!splitMQ.matches;if(m.hidden===!show)return;m.hidden=!show;m.style.top=$('#drawer .dhead').offsetHeight+'px';syncMini()}
+  function watchPreview(){
+    pvIO&&pvIO.disconnect();setMini(false);
+    if(!$('#drawer').classList.contains('has-custom')||!('IntersectionObserver' in window))return;
+    pvIO=new IntersectionObserver(es=>es.forEach(e=>setMini(e.intersectionRatio<0.35)),{root:$('.dscroll'),threshold:[0,0.35,1]});
+    pvIO.observe($('#d-pv'));
+  }
+  (splitMQ.addEventListener?splitMQ.addEventListener('change',()=>watchPreview()):splitMQ.addListener(()=>watchPreview()));
   function renderCustom(a){
     const box=$('#d-custom');const C=CUSTOM[a.id];
     $('#drawer').classList.toggle('has-custom',!!C);
-    if(!C){box.hidden=true;box.innerHTML='';custVals=null;return}
+    if(!C){box.hidden=true;box.innerHTML='';custVals=null;watchPreview();return}
     custVals={...C.defaults};
     box.hidden=false;
     box.innerHTML='<div class="cust-h"><strong>Customize</strong><span class="beta">Beta</span><button type="button" class="linkbtn" id="cuReset">Reset</button></div>'+
       C.params.map((p,i)=>{const id='cu-'+p.key;return '<div class="ctl" data-k="'+p.key+'"><span class="cl" id="'+id+'-l">'+p.label+'</span>'+CTL[p.type].html(p,id)+'</div>'}).join('');
     const apply=()=>{
       refreshers.forEach(f=>f());
-      $('#d-pv').innerHTML=C.demo(custVals);
+      $('#d-pv').innerHTML=C.demo(custVals);syncMini();
       cur={...a,stacks:C.stacks(custVals)};if(curStack>=cur.stacks.length)curStack=0;
       const t=$('#d-tabs');if(t.children.length!==cur.stacks.length){t.innerHTML='';cur.stacks.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=s.label;b.setAttribute('aria-selected',i===curStack);b.onclick=()=>{curStack=i;t.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-selected',j===i));showCode()};t.appendChild(b)})}
       showCode();
@@ -303,6 +314,7 @@ function boot(DATA){
     const refreshers=C.params.map(p=>CTL[p.type].bind(box.querySelector('.ctl[data-k="'+p.key+'"]'),p,()=>custVals[p.key],v=>{custVals[p.key]=v;apply()}));
     $('#cuReset').onclick=()=>{custVals={...C.defaults};apply()};
     apply();
+    requestAnimationFrame(watchPreview);
   }
 
   /* ===== Search: synonyms, typo tolerance, suggestions ===== */

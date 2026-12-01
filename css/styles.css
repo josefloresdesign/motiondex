@@ -562,6 +562,16 @@ body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!impo
 .seg-curve button{justify-content:flex-start}
 #cuReset{padding:10px 4px;margin:-10px -4px -10px auto}
 /* keep the preview in view while you tweak the controls */
-#drawer.has-custom #d-pv{position:sticky;top:-24px;z-index:3;box-shadow:0 8px 16px -12px rgba(0,0,0,.5)}
-@media (max-width:47.99rem){#drawer.has-custom #d-pv{height:150px;top:-20px}}
-#drawer.has-custom #d-pv{box-shadow:0 -24px 0 0 var(--color-bg-surface),0 8px 16px -12px rgba(0,0,0,.5)}
+
+/* Customizable drawer.
+   Desktop (>=1024px): wider drawer, preview on the left stays put, controls and code on the right.
+   Smaller screens: the big preview scrolls away and a slim preview bar appears under the title. */
+.pv-mini{position:absolute;left:0;right:0;z-index:4;height:88px;display:grid;place-items:center;overflow:hidden;background:var(--color-bg-surface-sunken);border-bottom:1px solid var(--color-border-subtle);box-shadow:0 8px 16px -10px rgba(0,0,0,.45);pointer-events:none}
+.pv-mini .approx{display:none}
+@media (min-width:64rem){
+  #drawer.has-custom{width:min(1040px,100%)}
+  #drawer.has-custom .dscroll{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:28px;align-items:start}
+  #drawer.has-custom .dscroll>*{grid-column:2}
+  #drawer.has-custom #d-pv{grid-column:1;grid-row:1 / span 20;position:sticky;top:0;height:min(420px,calc(100vh - 160px))}
+  .pv-mini{display:none!important}
+}
