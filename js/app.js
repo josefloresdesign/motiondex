@@ -75,7 +75,10 @@ function boot(DATA){
     if(!list.length){g.innerHTML=emptyState();wireEmpty();return}
     gridList=list;gridShown=0;appendBatch();
   }
-  const BATCH=12;let gridList=[],gridShown=0,moreIO;
+  const BATCH=12;let gridList=[],gridShown=0,moreTick=false;
+  /* Load the next batch when the skeleton row is near or above the viewport, even after a jump to the end */
+  function checkMore(){moreTick=false;const s=document.querySelector('#grid .sk-more .sk');if(s&&s.getBoundingClientRect().top<innerHeight+400)appendBatch()}
+  addEventListener('scroll',()=>{if(!moreTick){moreTick=true;requestAnimationFrame(checkMore)}},{passive:true});
   const SKEL='<div class="card sk" aria-hidden="true"><div class="pv"></div><div class="body"><i></i><i></i><i></i></div></div>';
   function appendBatch(){
     const g=$('#grid');const old=g.querySelector('.sk-more');if(old)old.remove();
@@ -93,12 +96,12 @@ function boot(DATA){
     gridShown=Math.min(gridShown+BATCH,gridList.length);
     if(gridShown<gridList.length){
       const more=document.createElement('div');more.className='sk-more';more.style.display='contents';more.innerHTML=SKEL+SKEL+SKEL;g.appendChild(more);
-      if('IntersectionObserver' in window){moreIO&&moreIO.disconnect();moreIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){moreIO.disconnect();requestAnimationFrame(appendBatch)}},{rootMargin:'400px'});moreIO.observe(more.firstElementChild)}
-      else appendBatch();
+      requestAnimationFrame(checkMore);
     }
   }
   if('IntersectionObserver' in window)io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'100px'});
   function update(){
+    {const qc=$('#qClear'),qi=$('#q');if(qc&&qi)qc.hidden=!qi.value}
     const fid=document.activeElement&&document.activeElement.id;const wasSide=fid&&fid.startsWith('s-');
     renderCats();renderFacets($('#facetsSide'),'s-');renderFacets($('#facetsSheet'),'m-');renderApplied();renderGrid();
     if(fid&&document.getElementById(fid))document.getElementById(fid).focus({preventScroll:true});
@@ -160,12 +163,13 @@ function boot(DATA){
   (function(){let p=false;try{p=localStorage.getItem('mdx-pause-choice')==='1'}catch(e){}setPaused(p)})();
 
   /* ===== Sources ===== */
-  SOURCES.forEach(([n,u,p,w,h,l])=>{const tr=document.createElement('tr');tr.innerHTML='<td><a target="_blank" rel="noopener" href="'+esc(u)+'">'+esc(n)+' ↗</a></td><td data-label="Platform">'+esc(p)+'</td><td data-label="What">'+esc(w)+'</td><td data-label="How">'+esc(h)+'</td><td data-label="License">'+esc(l)+'</td>';$('#srcTable tbody').appendChild(tr)});
+  SOURCES.forEach(([n,u,p,w,h,l])=>{const tr=document.createElement('tr');tr.innerHTML='<td><a target="_blank" rel="noopener" href="'+esc(u)+'">'+esc(n)+' ↗</a></td><td data-label="Platform">'+esc(p)+'</td><td data-label="What you get">'+esc(w)+'</td><td data-label="How to use it">'+esc(h)+'</td><td data-label="License">'+esc(l)+'</td>';$('#srcTable tbody').appendChild(tr)});
 
   /* ===== Hash routes ===== */
   const LEGAL={terms:'sec-terms',ownership:'sec-ownership',removal:'sec-removal',privacy:'sec-privacy',credits:'sec-credits'};
   const slug=c=>c.toLowerCase().replace(/[^a-z0-9]+/g,'-');
   function route(){
+    closeSug();
     const h=(location.hash||'#catalog').slice(1);
     let view='catalog',nav='catalog',scrollTo=null;
     if(LEGAL[h]){view='terms';nav=null}
@@ -266,7 +270,7 @@ function boot(DATA){
   }
 
   /* ===== Search: synonyms, typo tolerance, suggestions ===== */
-  const SYN={spinner:['loader','spin'],loading:['loader','skeleton','spinner'],toggle:['switch'],notification:['toast','badge','ping'],alert:['toast','shake','ping'],fade:['entrance','fade'],appear:['entrance'],shimmer:['shimmer','skeleton'],placeholder:['skeleton'],hover:['hover','grow'],button:['button','tap','grow','send'],success:['check','success'],error:['shake','wrong'],ios:['swiftui','app'],android:['compose','app'],mobile:['app'],typing:['typing','text'],tab:['tabs','tab'],copy:['copy']};
+  const SYN={spinner:['loader','spin'],loading:['loader','skeleton','spinner'],toggle:['switch'],notification:['toast','badge','ping'],alert:['toast','shake','ping'],fade:['entrance','fade'],appear:['entrance'],shimmer:['shimmer','skeleton'],placeholder:['skeleton'],hover:['hover','grow'],button:['button','tap','grow','send'],success:['check','success'],error:['shake','wrong'],ios:['swiftui'],android:['compose'],mobile:['app'],typing:['typing','text'],tab:['tabs','tab'],copy:['copy']};
   function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
   function hay(a){return (a.name+' '+a.src+' '+a.cat+' '+a.tech+' '+a.plat.join(' ')+' '+a.beh+' '+a.stacks.map(s=>s.label).join(' ')+(a.beta?' originals beta':'')).toLowerCase()}
   function wordMatch(w,h,toks){
@@ -302,8 +306,8 @@ function boot(DATA){
       const cats=CATS.filter(c=>c.toLowerCase().includes(ql)||(SYN[ql]||[]).some(s=>c.toLowerCase().includes(s)));
       const techs=[...new Set(A.flatMap(FACETS[1].get))].filter(t=>t.toLowerCase().includes(ql));
       if(anim.length)html+='<li class="sh" role="presentation">Animations</li>'+anim.map(a=>opt({type:'anim',a},'<span class="sn">'+mark(a.name,q)+'</span><span class="sm">'+esc(a.cat)+' · '+esc(a.src)+'</span>')).join('');
-      if(cats.length)html+='<li class="sh" role="presentation">Categories</li>'+cats.map(c=>opt({type:'cat',v:c},'<span class="si">#</span>'+mark(c,q)+'<span class="sm">'+countFor('cat',c)+'</span>')).join('');
-      if(techs.length)html+='<li class="sh" role="presentation">Technology</li>'+techs.map(t=>opt({type:'tech',v:t},'<span class="si">⌘</span>'+mark(t,q)+'<span class="sm">Filter</span>')).join('');
+      if(cats.length)html+='<li class="sh" role="presentation">Categories</li>'+cats.map(c=>opt({type:'cat',v:c},'<span class="si">#</span><span class="sn">'+mark(c,q)+'</span><span class="sm">'+A.filter(a=>a.cat===c).length+'</span>')).join('');
+      if(techs.length)html+='<li class="sh" role="presentation">Technology</li>'+techs.map(t=>opt({type:'tech',v:t},'<span class="si">⌘</span><span class="sn">'+mark(t,q)+'</span><span class="sm">Filter</span>')).join('');
       if(!sugItems.length){const d=didYouMean(ql);html+='<li class="sh" role="presentation">No matches</li>'+(d?opt({type:'term',v:d},'Did you mean <strong>'+esc(d)+'</strong>?'):'')+POPULAR.slice(0,3).map(x=>opt({type:'term',v:x},'<span class="si">↗</span>Try '+esc(x))).join('')}
     }
     sug.innerHTML=html;sug.hidden=!html;qIn.setAttribute('aria-expanded',!sug.hidden);qIn.removeAttribute('aria-activedescendant');
@@ -326,7 +330,7 @@ function boot(DATA){
     if(e.key==='ArrowDown'){e.preventDefault();if(sug.hidden)renderSug();moveSug(1)}
     else if(e.key==='ArrowUp'){e.preventDefault();moveSug(-1)}
     else if(e.key==='Enter'){e.preventDefault();if(sugIdx>=0)pick(sugIdx);else{saveRecent(qIn.value);closeSug();$('#results').scrollIntoView({block:'start'})}}
-    else if(e.key==='Escape'){if(!sug.hidden){e.stopPropagation();closeSug()}else if(qIn.value){setQuery('')}}
+    else if(e.key==='Escape'){e.preventDefault();if(!sug.hidden){e.stopPropagation();closeSug()}else if(qIn.value){setQuery('')}}
   });
   qClear.onclick=()=>{setQuery('');qIn.focus()};
   function emptyState(){

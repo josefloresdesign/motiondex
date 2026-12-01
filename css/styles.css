@@ -422,7 +422,8 @@ body.paused .ill *{animation:none!important;opacity:1!important;stroke-dashoffse
 .law .refs{display:flex;flex-direction:column;gap:6px;font-size:var(--text-body-sm);color:var(--color-text-tertiary);padding-top:16px;border-top:1px solid var(--color-border-subtle)}
 .law .refs a{font-weight:600}
 .law .close{position:absolute;top:14px;right:14px;background:var(--color-bg-surface)}
-.law .box{position:relative}
+.law .box{position:relative;overflow:hidden}
+.law .lb{overflow:auto;overscroll-behavior:contain;min-height:0}
 
 .grid .card,.psy-grid .pcard{content-visibility:auto;contain-intrinsic-size:auto 320px}
 
@@ -441,7 +442,7 @@ body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!impo
 /* Search suggestions */
 .searchwrap{position:relative;max-width:640px;margin-top:var(--space-3)}
 .searchwrap .searchbox{margin-top:0}
-.searchbox mark{background:none;color:var(--color-text-brand);font-weight:700}
+.sugg mark,.searchbox mark{background:none;color:var(--color-text-brand);font-weight:700}
 .qclear{border:0;background:var(--color-action-neutral-subtle);color:var(--color-text-secondary);width:24px;height:24px;border-radius:50%;cursor:pointer;flex:none;font-size:11px}
 .sugg{position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);z-index:25;margin:0;padding:6px;list-style:none;background:var(--color-bg-surface-raised);border:1px solid var(--color-border-default);border-radius:var(--radius-card);box-shadow:var(--shadow-elevation-overlay);max-height:min(420px,60vh);overflow:auto}
 .sugg .sh{padding:10px 10px 4px;font-size:var(--text-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary);font-weight:600}
@@ -488,7 +489,8 @@ body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!impo
   .toolbar .count{order:-1;flex-basis:100%}
   .sortsel{margin-left:0;flex:1;min-width:0}
   .sortsel .sl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .sortsel select{width:100%;min-height:40px}
+  .sortsel select{width:100%;min-height:40px;text-overflow:ellipsis;padding-right:28px}
+  .pauselink{font-size:12px;padding:4px 0}
   .filterbtn{min-height:40px}
   .pauselink{min-height:40px}
 }
@@ -513,7 +515,10 @@ body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!impo
   #srcTable tr:last-child{border-bottom:0}
   #srcTable td{border:0;padding:2px 0;display:flex;gap:10px}
   #srcTable td:first-child{font-size:var(--text-body-md);font-weight:600;padding-bottom:6px}
-  #srcTable td[data-label]::before{content:attr(data-label);flex:0 0 84px;color:var(--color-text-tertiary)}
+  #srcTable td[data-label]::before{content:attr(data-label);flex:0 0 104px;color:var(--color-text-tertiary)}
 }
 
 #q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+
+.heart{overflow:visible}
+.qclear{width:32px;height:32px}
