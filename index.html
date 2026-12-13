@@ -10,10 +10,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/space-ds-tokens.css?v=d1213">
-<link rel="stylesheet" href="css/styles.css?v=d1213">
-<link rel="preload" href="data/animations.json?v=d1213" as="fetch" crossorigin>
-<script src="js/app.js?v=d1213" defer></script>
+<link rel="stylesheet" href="css/space-ds-tokens.css?v=f1213">
+<link rel="stylesheet" href="css/styles.css?v=f1213">
+<link rel="preload" href="data/animations.json?v=f1213" as="fetch" crossorigin>
+<script src="js/app.js?v=f1213" defer></script>
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){
@@ -30,13 +30,13 @@
       <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--color-action-primary-default)"/><path d="M8 23C15 23 14.5 9 23.5 9" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.6" stroke-linecap="round"/><circle cx="23.5" cy="9" r="3.4" fill="#fff"/></svg>
       <span>Motion<span class="dex">dex</span></span>
     </a>
-    <nav class="mainnav" aria-label="Main">
+    <nav class="mainnav" id="mainnav" aria-label="Main">
       <a href="#catalog" data-route="catalog">Catalog</a>
       <a href="#originals" data-route="originals">Originals <span class="beta">Beta</span></a>
       <a href="#psychology" data-route="psychology">Psychology</a>
       <a href="#sources" data-route="sources">Sources</a>
     </nav>
-    <div class="right"><a class="creator" href="https://www.linkedin.com/in/josefloresdesign/" target="_blank" rel="noopener"><span class="av" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span><span class="t">Made by José</span></a></div>
+    <div class="right"><a class="creator" href="https://www.linkedin.com/in/josefloresdesign/" target="_blank" rel="noopener"><span class="av" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span><span class="t">Made by José</span></a><button type="button" class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   </div>
 </header>
 
@@ -213,9 +213,9 @@
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
   <div class="grab" aria-hidden="true"></div>
-  <div class="shead"><h2 id="sheetTitle">Filters</h2><button class="iconbtn" id="closeSheet" aria-label="Close filters">✕</button></div>
-  <div class="sbody" id="facetsSheet"></div>
-  <div class="sfoot"><button class="btn" id="sheetClear">Clear</button><button class="btn primary" id="sheetApply"></button></div>
+  <div class="shead"><h2 id="sheetTitle">Filters and sort</h2><button class="iconbtn" id="closeSheet" aria-label="Close filters">✕</button></div>
+  <div class="sbody"><div id="sortSlot"></div><div id="facetsSheet"></div></div>
+  <div class="sfoot"><button class="btn" id="sheetClear">Reset</button><button class="btn primary" id="sheetApply"></button></div>
 </div>
 <div class="toast-msg" id="toast" role="status" hidden></div>
 </body>

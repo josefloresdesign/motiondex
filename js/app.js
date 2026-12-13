@@ -71,7 +71,7 @@ function boot(DATA){
     $('#count').textContent='Pick one to get its code';
     $('#orignote').hidden=state.cat!=='Originals';
     const n=activeCount();$('#fbadge').hidden=!n;$('#fbadge').textContent=n;
-    $('#sheetApply').textContent='Show results';
+    $('#sheetApply').textContent='Apply';
     if(!list.length){g.innerHTML=emptyState();wireEmpty();return}
     gridList=list;gridShown=0;appendBatch();
   }
@@ -167,7 +167,17 @@ function boot(DATA){
   /* ===== Sheet (mobile) ===== */
   $('#openSheet').onclick=()=>{$('#scrim').hidden=false;$('#sheet').hidden=false;lock(true);$('#closeSheet').focus()};
   $('#closeSheet').onclick=closeAll;$('#sheetApply').onclick=closeAll;
-  $('#sheetClear').onclick=()=>{Object.values(state.f).forEach(s=>s.clear());update()};
+  $('#sheetClear').onclick=()=>{Object.values(state.f).forEach(s=>s.clear());state.sort=$('#sort').value='rec';update()};
+
+  /* ===== Mobile: menu, and Sort lives inside the filter sheet ===== */
+  const menuBtn=$('#menuBtn'),topBar=$('#top');
+  function setMenu(on){topBar.classList.toggle('menu-open',on);menuBtn.setAttribute('aria-expanded',on)}
+  menuBtn.onclick=()=>setMenu(!topBar.classList.contains('menu-open'));
+  document.addEventListener('click',e=>{if(!menuBtn.contains(e.target))setMenu(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&topBar.classList.contains('menu-open')){setMenu(false);menuBtn.focus()}});
+  const sortSel=document.querySelector('.sortsel'),sortHome=$('#pauseLink'),narrow=matchMedia('(max-width:63.99rem)');
+  function placeSort(){if(narrow.matches)$('#sortSlot').append(sortSel);else sortHome.before(sortSel)}
+  narrow.addEventListener('change',placeSort);placeSort();
 
   /* ===== Pause ===== */
   function setPaused(p){document.body.classList.toggle('paused',p);$('#pauseLink').setAttribute('aria-pressed',p);$('#pauseLink').textContent=p?'Play animations':'Pause animations';}
