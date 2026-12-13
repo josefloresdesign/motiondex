@@ -635,6 +635,7 @@ body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!impo
   .toolbar .count{font-size:var(--text-body-sm);color:var(--color-text-tertiary)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
   .grid .pv{height:120px}
+  .grid .pv>:not(.approx){zoom:.7}
   .grid .card .body{padding:10px 12px 12px}
   .grid .card h3{font-size:var(--text-body-md)}
   .grid .card .tags,.grid .card .body>:nth-child(n+4){display:none}
@@ -642,6 +643,4 @@ body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!impo
 
 .stackrow{display:flex;flex-wrap:wrap;gap:10px 20px;list-style:none;margin:0;padding:0;color:var(--color-text-secondary);font-size:var(--text-body-sm);font-weight:600}
 .stackrow li{display:inline-flex;align-items:center;gap:6px}
-.getcode{position:absolute;right:8px;bottom:8px;z-index:2;padding:4px 10px;border-radius:var(--radius-pill);background:var(--color-action-primary-default);color:var(--color-text-on-action);font-size:12px;font-weight:600;pointer-events:none}
-@media (hover:hover){.getcode{opacity:0;transition:opacity .15s}.card:hover .getcode,.card:focus-visible .getcode{opacity:1}}
 @media (max-width:47.99rem){.stackrow{gap:8px 14px}}
