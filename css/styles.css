@@ -625,3 +625,18 @@ body.paused .grid .card:not(.live) .pv *{animation:none!important;opacity:1!impo
 #d-share{margin-left:auto;display:grid;place-items:center;color:var(--color-text-secondary)}
 #d-share:hover{color:var(--color-text-primary)}
 #d-close{margin-left:8px}
+
+/* Mobile: show moving animations on the first screen */
+@media (max-width:47.99rem){
+  .hero{padding-block:var(--space-4) var(--space-3);gap:var(--space-3)}
+  .hero h1{font-size:1.5rem}
+  .hero p,.hero .meta{display:none}
+  .cats{margin-bottom:var(--space-3)}
+  .toolbar{margin-bottom:var(--space-3)}
+  .toolbar .count{display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+  .grid .pv{height:120px}
+  .grid .card .body{padding:10px 12px 12px}
+  .grid .card h3{font-size:var(--text-body-md)}
+  .grid .card .tags,.grid .card .body>:nth-child(n+4){display:none}
+}
