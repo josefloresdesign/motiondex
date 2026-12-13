@@ -30,7 +30,7 @@ function boot(DATA){
 
   function renderCats(){
     const el=$('#cats');const all=A.filter(a=>matches(a,'cat')).length;el.innerHTML='';
-    const mk=(label,val,n)=>{const b=document.createElement('button');b.className='cat';b.type='button';b.setAttribute('aria-pressed',state.cat===val);b.innerHTML=esc(label)+(val==='Originals'?' <span class="beta">Beta</span>':'')+' <span class="n">'+n+'</span>';b.disabled=n===0&&state.cat!==val;b.onclick=()=>{state.cat=val;update()};el.appendChild(b)};
+    const mk=(label,val,n)=>{const b=document.createElement('button');b.className='cat';b.type='button';b.setAttribute('aria-pressed',state.cat===val);b.innerHTML=esc(label)+(val==='Originals'?' <span class="beta">Beta</span>':'');b.disabled=n===0&&state.cat!==val;b.onclick=()=>{state.cat=val;update()};el.appendChild(b)};
     mk('All',null,all);CATS.forEach(c=>mk(c,c,countFor('cat',c)));
   }
   function renderFacets(container,idp){
@@ -43,11 +43,11 @@ function boot(DATA){
       vals.filter((v,i)=>i<lim||state.f[F.key].has(v)).forEach(v=>{
         const n=countFor(F.key,v);const id=idp+F.key+'-'+v.replace(/\W+/g,'');
         const l=document.createElement('label');l.className='opt'+(n===0&&!state.f[F.key].has(v)?' zero':'');l.htmlFor=id;
-        l.innerHTML='<input type="checkbox" id="'+id+'"'+(state.f[F.key].has(v)?' checked':'')+'><span>'+esc(v)+'</span><span class="n">'+n+'</span>';
+        l.innerHTML='<input type="checkbox" id="'+id+'"'+(state.f[F.key].has(v)?' checked':'')+'><span>'+esc(v)+'</span>';
         l.querySelector('input').onchange=e=>{e.target.checked?state.f[F.key].add(v):state.f[F.key].delete(v);update()};
         d.appendChild(l);
       });
-      if(F.limit&&vals.length>F.limit){const m=document.createElement('button');m.type='button';m.className='more';m.textContent=techOpen?'Show less':'Show '+(vals.length-F.limit)+' more';m.onclick=()=>{techOpen=!techOpen;renderFacets($('#facetsSide'),'s-');renderFacets($('#facetsSheet'),'m-')};d.appendChild(m)}
+      if(F.limit&&vals.length>F.limit){const m=document.createElement('button');m.type='button';m.className='more';m.textContent=techOpen?'Show less':'Show more';m.onclick=()=>{techOpen=!techOpen;renderFacets($('#facetsSide'),'s-');renderFacets($('#facetsSheet'),'m-')};d.appendChild(m)}
       container.appendChild(d);
     });
   }
@@ -68,10 +68,10 @@ function boot(DATA){
     if(state.sort==='az')list=[...list].sort((x,y)=>x.name.localeCompare(y.name));
     if(state.sort==='deps')list=[...list].sort((x,y)=>x.deps.length-y.deps.length);
     if(state.sort==='stacks')list=[...list].sort((x,y)=>y.stacks.length-x.stacks.length);
-    $('#count').textContent=list.length+(list.length===1?' animation':' animations');
+    $('#count').textContent='Pick one to get its code';
     $('#orignote').hidden=state.cat!=='Originals';
     const n=activeCount();$('#fbadge').hidden=!n;$('#fbadge').textContent=n;
-    $('#sheetApply').textContent='Show '+list.length+' results';
+    $('#sheetApply').textContent='Show results';
     if(!list.length){g.innerHTML=emptyState();wireEmpty();return}
     gridList=list;gridShown=0;appendBatch();
   }
@@ -86,7 +86,7 @@ function boot(DATA){
     gridList.slice(gridShown,gridShown+BATCH).forEach(a=>{
       const ti=techIndex(a);
       const c=document.createElement('button');c.type='button';c.className='card';c.setAttribute('aria-label',a.name+', from '+a.src+'. Open details');
-      c.innerHTML='<div class="pv">'+a.demo+(a.approx?'<span class="approx">approx.</span>':'')+'</div><div class="body"><h3>'+esc(a.name)+'</h3><div class="src">'+esc(a.src)+'</div><div class="tags">'+a.plat.map(p=>'<span class="tag'+(p==='App'?' app':'')+'">'+p+'</span>').join('')+'<span class="tag '+bcls[a.beh]+'">'+a.beh+'</span>'+(a.beta?'<span class="tag beta">Beta</span>':'')+((CUSTOM[a.id]||a.custom)?'<span class="tag cust">Customizable</span>':'')+'</div><div class="stacks">'+(state.f.tech.size&&ti>0?'<span class="incl">Includes '+esc(a.stacks[ti].label)+' version</span>':a.stacks.length>1?a.stacks.length+' stacks: '+a.stacks.map(s=>s.label.replace(/ \(.+\)/,'')).slice(0,4).join(', ')+(a.stacks.length>4?'…':''):esc(a.stacks[0].label.replace(/ \(.+\)/,'')))+'</div></div>';
+      c.innerHTML='<div class="pv">'+a.demo+(a.approx?'<span class="approx">approx.</span>':'')+'<span class="getcode" aria-hidden="true">Get code</span></div><div class="body"><h3>'+esc(a.name)+'</h3><div class="src">'+esc(a.src)+'</div><div class="tags">'+a.plat.map(p=>'<span class="tag'+(p==='App'?' app':'')+'">'+p+'</span>').join('')+'<span class="tag '+bcls[a.beh]+'">'+a.beh+'</span>'+(a.beta?'<span class="tag beta">Beta</span>':'')+((CUSTOM[a.id]||a.custom)?'<span class="tag cust">Customizable</span>':'')+'</div><div class="stacks">'+(state.f.tech.size&&ti>0?'<span class="incl">Includes '+esc(a.stacks[ti].label)+' version</span>':a.stacks.length>1?a.stacks.length+' stacks: '+a.stacks.map(s=>s.label.replace(/ \(.+\)/,'')).slice(0,4).join(', ')+(a.stacks.length>4?'…':''):esc(a.stacks[0].label.replace(/ \(.+\)/,'')))+'</div></div>';
       c.onclick=()=>openDrawer(a,c);
       c.onmouseenter=c.onfocus=()=>c.classList.add('live');
       c.onmouseleave=c.onblur=()=>c.classList.remove('live');
@@ -128,7 +128,9 @@ function boot(DATA){
   let hashBeforeDrawer=null;
   function setHash(h){try{history.replaceState(null,'',h)}catch(e){}}
   function shareUrl(a){return location.origin+location.pathname+'#a-'+a.id}
+  const track=n=>window.clarity&&window.clarity('event',n);
   function openDrawer(a,from){
+    track('open_animation');
     if(!location.hash.startsWith('#a-'))hashBeforeDrawer=location.hash||'#catalog';
     setHash('#a-'+a.id);
     cur=a;curStack=techIndex(a);lastFocus=from;
@@ -159,8 +161,8 @@ function boot(DATA){
     const sel=()=>{if(!fallbackEl)return toast('Couldn\'t copy. Try again');const r=document.createRange();r.selectNodeContents(fallbackEl);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Text selected: press Cmd+C')};
     try{navigator.clipboard.writeText(text).then(()=>toast(okMsg),sel)}catch(e){sel()}
   }
-  $('#d-copy').onclick=()=>copy(cur.stacks[curStack].code,'Code copied',$('#d-code'));
-  $('#d-ai').onclick=()=>copy(aiPrompt(cur,cur.stacks[curStack]),'Prompt copied. Paste it into your AI',null);
+  $('#d-copy').onclick=()=>(track('copy_code'),copy(cur.stacks[curStack].code,'Code copied',$('#d-code')));
+  $('#d-ai').onclick=()=>(track('copy_ai'),copy(aiPrompt(cur,cur.stacks[curStack]),'Prompt copied. Paste it into your AI',null));
 
   /* ===== Sheet (mobile) ===== */
   $('#openSheet').onclick=()=>{$('#scrim').hidden=false;$('#sheet').hidden=false;lock(true);$('#closeSheet').focus()};
@@ -199,7 +201,6 @@ function boot(DATA){
   }
   window.addEventListener('hashchange',route);
   $('#toTop').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-  $('#heroMeta').innerHTML='<span>'+A.length+' animations</span><span>'+new Set(A.filter(a=>!a.beta).map(a=>a.src)).size+' libraries</span><span>Web, iOS and Android</span>';
   /* ===== Psychology ===== */
   const IL={
    ribs:'<div class="il-bar"><i></i></div>',

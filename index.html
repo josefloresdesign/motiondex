@@ -10,10 +10,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/space-ds-tokens.css?v=m1213">
-<link rel="stylesheet" href="css/styles.css?v=m1213">
-<link rel="preload" href="data/animations.json?v=m1213" as="fetch" crossorigin>
-<script src="js/app.js?v=m1213" defer></script>
+<link rel="stylesheet" href="css/space-ds-tokens.css?v=c1213">
+<link rel="stylesheet" href="css/styles.css?v=c1213">
+<link rel="preload" href="data/animations.json?v=c1213" as="fetch" crossorigin>
+<script src="js/app.js?v=c1213" defer></script>
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){
@@ -43,13 +43,19 @@
 <main>
   <div id="view-catalog" class="wrap">
     <section class="hero">
-      <h1>Web and app animations, ready to copy</h1>
-      <p>You shouldn't need ten tabs open to find one good loader. Every animation worth using, for web, iOS and Android, lives here. Watch it move, copy the code, ship it.</p>
-      <div class="meta" id="heroMeta"><span>29 animations</span><span>24 libraries</span><span>Web, iOS and Android</span></div>
+      <h1>Copy the animation your screen needs</h1>
+      <ul class="stackrow" aria-label="Works with">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l1.6 16L12 21l5.4-2L19 3z"/><path d="M16 7.500H8.500l.3 4h6.700l-.4 4.500-3.100 1-3.100-1-.2-2"/></svg>CSS</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11c1-3.500 3-4.500 6-3.500 2 .7 2.800 2.800 5 3 1.500.1 2.500-.5 3.500-2-1 3.500-3 4.500-6 3.500-2-.7-2.800-2.800-5-3-1.500-.1-2.500.5-3.500 2zM2 17c1-3.500 3-4.500 6-3.500 2 .7 2.800 2.800 5 3 1.500.1 2.500-.5 3.500-2-1 3.500-3 4.500-6 3.500-2-.7-2.800-2.800-5-3-1.500-.1-2.500.5-3.500 2z"/></svg>Tailwind</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.600"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>React</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M10.500 5.500h3"/></svg>iOS</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3L4 13l3 3L20 3zM14 11l-5 5 5 5h6l-5-5 5-5z"/></svg>Flutter</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0zM7 6.500l2 3.500M17 6.500L15 10"/><path d="M9 14h.01M15 14h.01"/></svg>Android</li>
+      </ul>
       <div class="searchwrap">
       <label class="searchbox" for="q">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span class="sr">Search animations</span><input id="q" type="search" placeholder="Search: loader, text, spring, SwiftUI…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><button type="button" class="qclear" id="qClear" aria-label="Clear search" hidden>✕</button><kbd>/</kbd>
+        <span class="sr">Search animations</span><input id="q" type="search" placeholder="Try “loader” or “SwiftUI”" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><button type="button" class="qclear" id="qClear" aria-label="Clear search" hidden>✕</button><kbd>/</kbd>
       </label>
       <ul class="sugg" id="sugg" role="listbox" aria-label="Search suggestions" hidden></ul>
       </div>
